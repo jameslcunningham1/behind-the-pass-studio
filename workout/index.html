@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3f4a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iron Base">
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Iron Base 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a field training log
+   IDEA a printed military PT card: olive drab, stencil-condensed lettering, the 12-week grid like the poster
+   PICTURE the 12 x 7 program grid, each day coloured by session type, filled as you finish it
+   COLOUR olive drab band, field paper ground, safety orange for today and the timer
+   TYPE Oswald + Inter
+   LAYOUT laptop: grid left, today's session right; phone: title, grid, music, session, sticky timer */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2e9,#12150c);--panel:light-dark(#ffffff,#1c2113);--ink:light-dark(#1b1f12,#ecebdd);--mute:light-dark(#5d6350,#a5aa92);--line:light-dark(#d9d6c4,#343b26);--olive:#3f4a1f;--olive2:light-dark(#6b7a35,#8a9a4c);--khaki:light-dark(#c9bf94,#776f4c);--or:#ff6a13;--fig:light-dark(#1b1f12,#ecebdd);--fig2:light-dark(#a9ab98,#5f6650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--olive);color:#f1eedc;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+.top h1{font-size:clamp(34px,6vw,50px);text-transform:uppercase}
+.top p{margin:4px 0 12px;color:#d6d3bd;font-size:15px}
+.music{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:#1db954;color:#0b0f07;font-weight:700;font-size:14px;text-decoration:none;border:0}
+.chip.alt{background:rgba(255,255,255,.12);color:#f1eedc}
+.chip .x{margin-left:4px;opacity:.6;cursor:pointer;padding:0 2px}
+.addpl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.addpl input{flex:1 1 160px;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid #6f7a4c;background:#2f3817;color:#fff}
+.addpl button{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:0;background:#f1eedc;color:#1b1f12;cursor:pointer}
+.note{font-size:13px;color:#c8c5ad;margin:8px 0 0}
+.main{display:grid;gap:24px;padding-block:22px;max-width:1240px;margin:0 auto}
+@media(min-width:960px){.main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.side{position:sticky;top:12px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr));gap:3px;font-family:Oswald,sans-serif}
+.grid .hd{font-size:13px;color:var(--mute);text-align:center}
+.grid .wk{font-size:13px;color:var(--mute);display:flex;align-items:center}
+.cell{aspect-ratio:1.25;border:0;border-radius:4px;font:600 14px Oswald,sans-serif;cursor:pointer;color:var(--ink);background:transparent;outline:1px solid var(--line);outline-offset:-1px;padding:0}
+.cell.A{background:color-mix(in srgb,var(--or) 22%,transparent)}
+.cell.B{background:color-mix(in srgb,var(--olive2) 30%,transparent)}
+.cell.C{background:color-mix(in srgb,var(--khaki) 45%,transparent)}
+.cell.D{background:color-mix(in srgb,#2c6e8f 28%,transparent)}
+.cell.S{background:color-mix(in srgb,#1f3a5f 40%,transparent)}
+.cell.J{background:color-mix(in srgb,#8a5a2b 40%,transparent)}
+.cell.X{background:var(--or);color:#fff}
+.cell.E{background:transparent;color:var(--mute)}
+.cell.T{background:var(--olive);color:#fff}
+.cell.R{color:var(--mute);font-weight:500}
+.cell.done{background:var(--olive2);color:#fff}
+.cell.done::after{content:" ✓"}
+.cell.today{box-shadow:inset 0 0 0 2px var(--or)}
+.cell.sel{outline:3px solid var(--ink);outline-offset:-1px}
+.blk{grid-column:1/-1;font:600 12px Inter,sans-serif;color:var(--mute);padding:6px 0 1px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dayhd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:end;margin-bottom:12px}
+.dayhd h2{font-size:clamp(28px,4vw,38px)}
+.meta{color:var(--mute);font-size:14px}
+.pill{display:inline-block;background:var(--olive);color:#fff;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600}
+.ex{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ex.sub{grid-template-columns:92px minmax(0,1fr);padding:10px 0}
+.figbox{background:color-mix(in srgb,var(--khaki) 18%,transparent);border-radius:8px;aspect-ratio:1.1;position:relative;overflow:hidden}
+.figbox svg{position:absolute;inset:0;width:100%;height:100%}
+.ex h3{font-size:21px}
+.ss{margin-top:14px;padding:8px 12px;border-left:4px solid var(--or);background:color-mix(in srgb,var(--or) 10%,transparent);font-size:14.5px;border-radius:0 8px 8px 0}
+.ss+.ex{border-top:0}
+.tag{display:inline-block;background:var(--or);color:#fff;font:700 13px Inter,sans-serif;border-radius:4px;padding:1px 6px;vertical-align:3px}
+.ex .v{font:500 14px Inter,sans-serif;color:var(--mute)}
+.rx{font-weight:700;margin:4px 0 2px}
+.rx .g{font-weight:400;color:var(--mute)}
+.cue{font-size:14.5px;margin:2px 0 8px}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.dot{width:40px;height:40px;border-radius:50%;border:2px solid var(--olive2);background:transparent;font:700 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.dot.on{background:var(--olive2);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input{flex:1 1 150px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.vid{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:8px;background:#c4302b;color:#fff;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.vid.s{min-height:32px;font-size:13px}
+.sublist{margin-top:6px}
+.drill{background:color-mix(in srgb,var(--olive2) 10%,transparent);border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:14.5px}
+.drill summary{cursor:pointer;font-weight:700}
+.drill ol{margin:8px 0 8px 0;padding-left:20px;columns:2;column-gap:20px}
+@media(max-width:520px){.drill ol{columns:1}.ex{grid-template-columns:96px minmax(0,1fr)}.ex.sub{grid-template-columns:76px minmax(0,1fr)}}
+.info{display:grid;gap:16px;padding-block:8px 28px;max-width:1240px;margin:0 auto}
+@media(min-width:760px){.info{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.info h2{font-size:24px;margin-bottom:8px}
+.info ul{padding-left:18px;margin:6px 0}
+.info li{margin-bottom:4px;font-size:15px}
+.calc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.calc input{width:110px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.big{font:700 clamp(30px,5vw,40px) Oswald,sans-serif;color:var(--olive2);white-space:nowrap}
+.set label{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:15px}
+.set input[type=date]{font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--olive2)}
+.btn{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.src a{color:var(--olive2);overflow-wrap:anywhere}
+.src li{font-size:13.5px}
+.timer{position:fixed;left:0;right:0;bottom:0;background:var(--olive);color:#fff;display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;flex-wrap:wrap}
+.timer .t{font:700 34px Oswald,sans-serif;min-width:88px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:var(--olive2);color:#fff;font:700 14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.tbtn.s{min-height:32px;font-size:13px}
+.tbtn:active{transform:scale(.97)}
+.timer .t.run{color:#ffb27f}
+.timer .t.go{color:var(--or)}
+.timer button{font:700 15px Inter,sans-serif;min-height:42px;padding:0 14px;border-radius:8px;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+.timer button.stop{background:var(--or)}
+.timer .lbl{font-size:13px;color:#d6d3bd;flex:1 1 100%;margin-top:-4px}
+@media(min-width:700px){.timer .lbl{flex:1 1 auto;margin:0}}
+html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){.timer{gap:6px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.timer .lbl{display:none}.timer .t{font-size:28px;min-width:64px}.timer button{min-height:40px;padding:0 11px}body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:380px){.timer{flex-wrap:nowrap;gap:4px}.timer .t{font-size:24px;min-width:52px}.timer button{padding:0 8px;font-size:14px}.side .card{padding:10px}.grid{grid-template-columns:24px repeat(7,minmax(0,1fr))}.cell{aspect-ratio:1.1}}
+</style>
+
+<header class="top pad">
+  <h1>Iron Base 12</h1>
+  <p>12-week Army and Navy SEAL style strength plan · calisthenics, kettlebells, slam ball, TRX</p>
+  <div class="music" id="music"></div>
+  <div id="player"></div>
+  <form class="addpl" id="addpl">
+    <input id="plname" placeholder="Playlist name" aria-label="Playlist name">
+    <input id="plurl" placeholder="Paste Spotify playlist link" aria-label="Spotify link">
+    <button type="submit">Add</button>
+  </form>
+  <p class="note" id="plmsg">Tap a playlist: it opens in the Spotify app and keeps playing while you come back here. In Spotify: Share → Copy link, then paste above.</p>
+</header>
+
+<main class="main pad">
+  <div class="side">
+    <div class="card">
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <span><i style="background:color-mix(in srgb,#ff6a13 40%,transparent)"></i>A Push + legs</span>
+        <span><i style="background:color-mix(in srgb,#6b7a35 55%,transparent)"></i>B Pull + hinge</span>
+        <span><i style="background:color-mix(in srgb,#c9bf94 80%,transparent)"></i>C Military circuit</span>
+        <span><i style="background:color-mix(in srgb,#2c6e8f 45%,transparent)"></i>D KB strength</span>
+        <span><i style="background:color-mix(in srgb,#1f3a5f 60%,transparent)"></i>S SEAL pyramid</span>
+        <span><i style="outline:1px solid #999"></i>E Optional cardio</span>
+        <span><i style="background:#3f4a1f"></i>T Test (SEAL PST)</span>
+        <span><i style="background:color-mix(in srgb,#8a5a2b 70%,transparent)"></i>J Rogan KB session</span>
+        <span><i style="background:#ff6a13"></i>X Combat Standard finale</span>
+      </div>
+    </div>
+  </div>
+  <section class="card" id="day"></section>
+</main>
+
+<section class="info pad">
+  <div class="card">
+    <h2>Fuel for muscle</h2>
+    <div class="calc"><label for="bw">Body weight</label><input id="bw" type="number" inputmode="decimal" placeholder="e.g. 210"><span>lb</span></div>
+    <p>Daily protein target</p>
+    <div class="big" id="prot">—</div>
+    <p class="meta" id="protm">1.6–2.2 g per kg (about 0.73–1 g per lb).</p>
+    <ul>
+      <li>Retatrutide cuts appetite. Eat the protein first at every meal so it doesn't get skipped.</li>
+      <li>Water about 3 L a day; you'll sweat a lot on circuit days.</li>
+      <li>Sleep 7–9 h. Muscle is built while you recover.</li>
+      <li>Dizzy, chest pain or light-headed: stop the session.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>How to progress</h2>
+    <ul>
+      <li><b>Light bells, hard sets.</b> Each set ends 1–3 reps short of failure. With light weights that's what builds size.</li>
+      <li><b>Double progression:</b> hit the top of the rep range on every set, then make it harder next time: slower lowering, a pause, a heavier bell, or the next variation.</li>
+      <li><b>Weeks 4 and 8 are deloads:</b> half the sets plus a max test, so you recover and come back stronger.</li>
+      <li><b>Upgrade when ready:</b> a doorway pull-up bar (switch it on below), then 35 lb and 53 lb kettlebells. Once you can do 20 clean goblet squats with 20 lb, your legs need heavier bells.</li>
+    </ul>
+  </div>
+  <div class="card set">
+    <h2>Settings</h2>
+    <label>Start date <input type="date" id="start"></label>
+    <label><input type="checkbox" id="bar"> I have a pull-up bar</label>
+    <p class="meta">Adds pull-ups (3×3 building to 5×5) in place of TRX rows on B days, and adds a pull-up test on test days.</p>
+    <button class="btn" id="reset" type="button">Clear all checkmarks</button>
+    <p class="meta" id="resetmsg"></p>
+    <p class="meta">Progress saves in this browser only.</p>
+  </div>
+  <details class="card src" style="grid-column:1/-1">
+    <summary><b>Where this program comes from</b></summary>
+    <ul>
+      <li>Warm-up and recovery drills and the start-slow progression: U.S. Army <a href="https://media.defense.gov/2023/Jul/27/2003268908/-1/-1/1/H2F-FM-7-22-2020.PDF">FM 7-22 Holistic Health and Fitness</a> and <a href="https://co.ng.mil/Portals/25/H2F/ATP%207.22.02%20Preparation,%20Recovery%20&%20PMCS%20Drills.pdf">ATP 7-22.02 drills</a>.</li>
+      <li>About 10–20 hard sets per muscle per week: <a href="https://link.springer.com/10.1007/s40279-016-0543-8">Schoenfeld et al. 2016</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/">high vs moderate volume review</a>.</li>
+      <li>Light loads build muscle like heavy ones when sets go near failure: <a href="https://pubmed.ncbi.nlm.nih.gov/28834797/">Schoenfeld et al. 2017 meta-analysis</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/33312275/">low vs high load fiber meta-analysis</a>.</li>
+      <li>Protein plateau about 1.6 g/kg: <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/">Morton et al. 2018</a>. Resistance training plus protein to keep muscle on GLP-1-type drugs: <a href="https://pubmed.ncbi.nlm.nih.gov/40401903/">2025 review</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12661421/">consensus commentary</a>.</li>
+      <li>Weekly structure, burpees, glute bridges, sprint-in-place and the 3×3 → 5×5 pull-up ladder were adapted from the printable military workout posters you shared, with sets and reps adjusted for muscle growth.</li>
+      <li>SEAL PT pyramid (pull-ups, push-ups and sit-ups at 1:2:3) as taught by former SEAL Stew Smith: <a href="https://www.military.com/military-fitness/workouts/stews-favorites-pullups-pushups-situps">Military.com</a>. Test day events and minimums: Navy <a href="https://www.mynavyhr.navy.mil/Portals/55/Reference/MILPERSMAN/1000/1200Classification/1220-410.pdf">MILPERSMAN 1220-410</a> and the <a href="https://www.sealswcc.com/navy-seals-physical-training-guide.aspx">Naval Special Warfare Physical Training Guide</a>. Background: <a href="https://champ.usuhs.edu/sites/default/files/2020-03/navysealfitnessguide.pdf">The Navy SEAL Physical Fitness Guide</a> (Uniformed Services University).</li>
+      <li>Week 12 finale and weighted rucking/strides: former SEAL Chadd Wright's <a href="https://mtntactical.com/shop/combat-standard-test-training-plan/">Combat Standards Test</a> (20 lb vest, 25 front squats at 135 lb, 100 burpee pull-ups, runs, 60-min cap; sources differ slightly on the run parts) and his <a href="https://podtail.com/en/podcast/trail-runner-nation/chadd-wright-readiness-through-training/">Trail Runner Nation interview</a>.</li>
+      <li>Recovery-day mobility, spread-out practice sets and the 40% rule: David Goggins, via <a href="https://en.wikipedia.org/wiki/David_Goggins">Wikipedia</a>, <a href="https://www.shortform.com/blog/david-goggins-pull-up/">his pull-up record training</a> and <a href="https://www.wearethemighty.com/mighty-fit/navy-seal-40-percent-rule">the 40% rule</a>. Most published "Goggins routines" are secondhand blog accounts.</li>
+      <li>Saturday kettlebell session (swings and windmills, then 5-rep sets of overhead squats, chin-ups and dips, never to failure) and sauna/cold: Joe Rogan's Onnit e-book <i>The Facts of Life</i> as reported by <a href="https://www.themanual.com/fitness/joe-rogans-new-kettlebell-workout/">The Manual</a> and <a href="https://tomsguide.com/wellness/fitness/you-just-need-20-minutes-1-kettlebell-and-joe-rogans-5-move-workout-to-build-full-body-strength-and-core-power">Tom's Guide</a>. Cold water after lifting blunting muscle gains: <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Roberts+2015+post-exercise+cold+water+immersion+attenuates+anabolic+signalling">Roberts et al. 2015, J Physiol</a>.</li>
+      <li>Swings and get-ups: StrongFirst <a href="https://strongfirst.com/programs/simple-sinister/">Simple &amp; Sinister</a> (coaching-based, not a clinical trial).</li>
+      <li>Demo buttons open YouTube searches for each exercise; diagrams are simplified, so check form against the videos.</li>
+    </ul>
+  </details>
+</section>
+
+<div class="timer pad" id="timer">
+  <span class="t" id="tt">1:30</span>
+  <button type="button" data-s="60">60s</button>
+  <button type="button" data-s="90">90s</button>
+  <button type="button" data-s="120">2m</button>
+  <button type="button" class="stop" id="tstop">Stop</button>
+  <span class="lbl" id="tl">Timer: every exercise has its own ⏱ button, and tapping a set circle starts your rest. In supersets, rest starts after the last move.</span>
+</div>
+
+<script>
+{
+const K='ironbase-v1';
+let st={};
+try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){st={}}
+st.done=st.done||{};st.load=st.load||{};st.lists=st.lists||[];
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- dates ---------- */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const now=new Date();now.setHours(0,0,0,0);
+if(!st.start){const dow=(now.getDay()+6)%7;const s=new Date(now);s.setDate(now.getDate()+(dow===6?1:-dow));st.start=ymd(s)}
+const todayIdx=()=>Math.round((now-parse(st.start))/864e5);
+
+/* ---------- figures: [x,y] joints, side view facing right ---------- */
+const S={h:[60,12],n:[60,22],p:[60,48],k1:[62,66],f1:[62,84],k2:[58,66],f2:[58,84],e1:[62,35],w1:[63,47],e2:[58,35],w2:[57,47]};
+const P=o=>{const r={...S,...o};if(o.k1&&!o.k2)r.k2=o.k1;if(o.f1&&!o.f2)r.f2=o.f1;if(o.e1&&!o.e2)r.e2=o.e1;if(o.w1&&!o.w2)r.w2=o.w1;return r};
+const squatB={h:[58,36],n:[58,46],p:[44,64],k1:[68,64],k2:[66,62],f1:[62,84],f2:[60,84],e1:[70,52],w1:[66,46]};
+const pushA={h:[96,54],n:[86,60],p:[54,70],k1:[38,76],f1:[20,82],e1:[86,71],w1:[86,82]};
+const pushB={h:[98,70],n:[88,74],p:[54,77],k1:[38,80],f1:[20,82],e1:[78,68],w1:[86,82]};
+const hinge={h:[88,34],n:[78,38],p:[50,50],k1:[58,66],f1:[60,84],k2:[56,66],f2:[56,84],e1:[70,52],w1:[60,62]};
+const slamLow={h:[84,40],n:[76,44],p:[52,56],k1:[66,68],f1:[62,84],k2:[62,68],f2:[56,84],e1:[82,60],w1:[86,72]};
+const rowA={h:[22,48],n:[30,54],p:[58,68],k1:[72,76],f1:[86,84],e1:[42,46],w1:[52,38]};
+const overhead={e1:[64,8],w1:[62,-4]};
+const FIG={
+ goblet:[P({e1:[68,32],w1:[64,26]}),P(squatB),[{t:'kb',at:'w1',dy:2}]],
+ bearhug:[P({e1:[68,32],w1:[64,28]}),P(squatB),[{t:'ball',at:'w1',dx:4,dy:2,r:9}]],
+ jump:[P({...squatB,e1:[50,56],w1:[42,64]}),P({h:[60,0],n:[60,10],p:[60,36],k1:[62,54],f1:[62,72],k2:[58,54],f2:[58,72],e1:[64,-2],w1:[66,-12]}),[]],
+ pushup:[P(pushA),P(pushB),[]],
+ decline:[P({h:[96,62],n:[86,64],p:[54,64],k1:[38,63],f1:[22,62],e1:[86,74],w1:[86,84]}),P({h:[98,76],n:[88,78],p:[54,71],k1:[38,66],f1:[22,62],e1:[78,72],w1:[86,84]}),[{t:'chair',x:6,y:64,w:24}]],
+ pike:[P({h:[80,72],n:[74,64],p:[54,40],k1:[42,62],f1:[32,84],e1:[78,74],w1:[82,84]}),P({h:[88,78],n:[80,70],p:[56,44],k1:[42,62],f1:[32,84],e1:[72,72],w1:[84,84]}),[]],
+ plank:[P({h:[94,66],n:[84,70],p:[54,74],k1:[38,78],f1:[20,82],e1:[84,82],w1:[96,82]}),P({h:[94,65],n:[84,69],p:[54,72],k1:[38,77],f1:[20,82],e1:[84,82],w1:[96,82]}),[]],
+ climber:[P({...pushA,k1:[72,70],f1:[64,80],k2:[38,76],f2:[20,82]}),P({...pushA,k1:[38,76],f1:[20,82],k2:[72,70],f2:[64,80]}),[]],
+ hollow:[P({h:[42,72],n:[50,74],p:[76,80],k1:[90,74],f1:[106,68],e1:[36,70],w1:[24,66]}),P({h:[42,70],n:[50,73],p:[76,80],k1:[91,72],f1:[107,63],e1:[36,67],w1:[24,61]}),[]],
+ lunge:[P({k1:[68,66],f1:[72,84],k2:[52,66],f2:[46,84]}),P({h:[60,30],n:[60,40],p:[58,64],k1:[78,66],f1:[78,84],k2:[56,82],f2:[38,82],e1:[60,54],w1:[61,64]}),[]],
+ bss:[P({h:[62,10],n:[61,20],p:[60,46],k1:[68,64],f1:[70,84],k2:[50,58],f2:[34,62],e1:[66,30],w1:[64,24]}),P({h:[60,26],n:[60,36],p:[58,60],k1:[76,66],f1:[72,84],k2:[52,76],f2:[34,62],e1:[66,46],w1:[64,40]}),[{t:'chair',x:22,y:64,w:22},{t:'kb',at:'w1',dy:2}]],
+ trxpress:[P({h:[74,18],n:[68,26],p:[50,52],k1:[42,68],f1:[34,84],e1:[80,28],w1:[92,30]}),P({h:[90,26],n:[82,32],p:[58,52],k1:[46,68],f1:[34,84],e1:[72,40],w1:[88,36]}),[{t:'trx',from:[4,-14],at:'w1'}]],
+ ohp:[P({e1:[68,34],w1:[66,24]}),P(overhead),[{t:'kb',at:'w1',dy:-4}]],
+ slam:[P({h:[62,10],n:[61,20],e1:[61,4],w1:[61,-6]}),P(slamLow),[{t:'ball',at:'w1',dy:-3,r:8}]],
+ swing:[P(hinge),P({e1:[74,26],w1:[88,26]}),[{t:'kb',at:'w1',dy:5}]],
+ slrdl:[P({}),P({h:[96,46],n:[86,48],p:[58,50],k1:[60,66],f1:[60,84],k2:[40,48],f2:[22,46],e1:[86,60],w1:[86,72]}),[{t:'kb',at:'w1',dy:5}]],
+ trxrow:[P(rowA),P({h:[36,32],n:[42,40],p:[62,60],k1:[74,72],f1:[86,84],e1:[30,46],w1:[48,38]}),[{t:'trx',from:[112,-14],at:'w1'}]],
+ pullup:[P({h:[60,10],n:[60,18],p:[60,44],k1:[62,62],f1:[60,78],k2:[58,62],f2:[58,78],e1:[64,6],w1:[64,-6],e2:[56,6],w2:[56,-6]}),P({h:[60,-11],n:[60,1],p:[60,27],k1:[62,45],f1:[60,61],k2:[58,45],f2:[58,61],e1:[72,4],w1:[64,-6],e2:[48,4],w2:[56,-6]}),[{t:'bar'}]],
+ kbrow:[P({h:[90,40],n:[80,44],p:[48,48],k1:[56,66],f1:[58,84],k2:[44,66],f2:[40,84],e1:[80,58],w1:[80,70],e2:[88,52],w2:[94,60]}),P({h:[90,40],n:[80,44],p:[48,48],k1:[56,66],f1:[58,84],k2:[44,66],f2:[40,84],e1:[66,36],w1:[70,50],e2:[88,52],w2:[94,60]}),[{t:'chair',x:86,y:62,w:24},{t:'kb',at:'w1',dy:5}]],
+ hamcurl:[P({h:[16,76],n:[26,78],p:[56,70],k1:[78,72],f1:[98,66],e1:[36,84],w1:[46,84]}),P({h:[16,76],n:[26,78],p:[56,58],k1:[74,46],f1:[80,66],e1:[36,84],w1:[46,84]}),[{t:'trx',from:[100,-14],at:'f1'}]],
+ ytr:[P(rowA),P({h:[34,34],n:[38,42],p:[60,62],k1:[74,74],f1:[86,84],e1:[56,22],w1:[72,10]}),[{t:'trx',from:[112,-14],at:'w1'}]],
+ curl:[P({}),P({e1:[61,35],w1:[70,25],e2:[57,35],w2:[66,25]}),[{t:'kb',at:'w1',dy:4}]],
+ carry:[P({k1:[66,66],f1:[70,84],k2:[56,66],f2:[50,84]}),P({k1:[56,66],f1:[50,84],k2:[66,66],f2:[70,84]}),[{t:'kb',at:'w1',dy:6}]],
+ walk:[P({k1:[66,66],f1:[70,84],k2:[56,66],f2:[50,84],e1:[66,35],w1:[70,46],e2:[54,35],w2:[50,46]}),P({k1:[56,66],f1:[50,84],k2:[66,66],f2:[70,84],e1:[54,35],w1:[50,46],e2:[66,35],w2:[70,46]}),[]],
+ tgu:[P({h:[20,76],n:[30,78],p:[60,80],k1:[74,66],f1:[80,84],k2:[76,80],f2:[94,82],e1:[32,64],w1:[32,50],e2:[42,84],w2:[52,84]}),P({h:[54,26],n:[54,36],p:[54,62],k1:[70,64],f1:[72,84],k2:[44,82],f2:[30,82],e1:[55,18],w1:[56,4],e2:[54,50],w2:[54,60]}),[{t:'kb',at:'w1',dy:-4}]],
+ g2s:[P(slamLow),P({e1:[70,30],w1:[66,18],e2:[52,30],w2:[58,20]}),[{t:'ball',at:'w1',dx:2,dy:2,r:9}]],
+ cleanpress:[P(hinge),P(overhead),[{t:'kb',at:'w1',dy:4}]],
+ dip:[P({h:[46,22],n:[44,32],p:[44,58],k1:[70,60],f1:[74,84],e1:[38,46],w1:[34,58]}),P({h:[46,38],n:[44,48],p:[44,74],k1:[70,72],f1:[74,84],e1:[30,52],w1:[34,58]}),[{t:'chair',x:12,y:58,w:24}]],
+ fallout:[P({h:[56,24],n:[56,34],p:[54,60],k1:[50,84],f1:[30,84],e1:[68,38],w1:[80,38]}),P({h:[92,44],n:[84,48],p:[64,68],k1:[50,84],f1:[30,84],e1:[98,42],w1:[110,38]}),[{t:'trx',from:[30,-14],at:'w1'}]],
+ ohsq:[P({e1:[60,8],w1:[60,-4]}),P({...squatB,e1:[54,30],w1:[52,16]}),[{t:'kb',at:'w1',dy:-4}]],
+ situp:[P({h:[18,78],n:[28,80],p:[58,80],k1:[72,64],f1:[84,84],e1:[36,70],w1:[34,78]}),P({h:[58,42],n:[52,50],p:[58,80],k1:[72,64],f1:[84,84],e1:[60,58],w1:[54,52]}),[]],
+ prep:[P({}),P({e1:[62,8],w1:[62,-4]}),[]],
+ bridge:[P({h:[18,78],n:[28,80],p:[56,80],k1:[72,64],f1:[80,84],e1:[38,84],w1:[48,84]}),P({h:[18,78],n:[28,78],p:[56,62],k1:[74,60],f1:[80,84],e1:[38,84],w1:[48,84]}),[{t:'ball',at:'p',dy:-9,r:8}]],
+ burpee:[P(pushA),P({h:[60,0],n:[60,10],p:[60,36],k1:[62,54],f1:[62,72],k2:[58,54],f2:[58,72],e1:[64,-2],w1:[66,-12]}),[]],
+ highknees:[P({k1:[74,50],f1:[72,68],k2:[58,66],f2:[58,84],e1:[52,34],w1:[56,24],e2:[68,36],w2:[74,28]}),P({k2:[74,50],f2:[72,68],k1:[60,66],f1:[60,84],e2:[52,34],w2:[56,24],e1:[68,36],w1:[74,28]}),[]],
+ kneetuck:[P({...pushA,f1:[20,74],k1:[38,72]}),P({...pushA,p:[60,56],k1:[72,70],f1:[52,72]}),[{t:'trx',from:[10,-14],at:'f1'}]]
+};
+
+/* ---------- exercises ---------- */
+const EX={
+ pushup:{n:'Push-ups',v:['Standard','Feet on a chair','Hands on bells (deficit), 3 s lower'],k:'amrap',fig:'pushup',q:'push up proper form',cue:'Hands under shoulders, body one straight line, chest to fist height, elbows about 45° from your sides.'},
+ bss:{n:'Bulgarian split squat',v:['Split squat, back foot on floor','Back foot on chair','Back foot on chair, 3 s lower'],g:'20 lb KB at chest',side:1,k:'main',fig:'bss',q:'kettlebell bulgarian split squat form',cue:'Front shin near vertical, drop the back knee straight down, drive up through the front heel.'},
+ trxpress:{n:'TRX chest press',v:['Feet under anchor','Feet further back','Feet further back, 3 s lower'],k:'acc',fig:'trxpress',q:'TRX chest press form',cue:'Face away from the anchor. Body rigid like a moving plank; lower until hands reach your chest.'},
+ ohp:{n:'Kettlebell overhead press',v:['Half-kneeling','Standing','Standing, 2 s pause at top'],g:'20 lb KB',side:1,k:'acc',fig:'ohp',q:'kettlebell single arm overhead press form',cue:'Squeeze glutes and abs, press up beside your ear, finish with your biceps by your ear.'},
+ bearhug:{n:'Slam ball bear-hug squat',v:['Normal tempo','3 s lower','2 s pause at bottom'],g:'40 lb slam ball',k:'main',fig:'bearhug',q:'sandbag bear hug squat form',cue:'Hug the ball high on your chest, sit down between your heels, keep the chest tall.'},
+ ohslam:{n:'Overhead slam',g:'20 lb slam ball',k:'power',fig:'slam',q:'slam ball overhead slam form',cue:'Rise onto your toes with the ball overhead, then slam it down with your abs. Every rep is max effort.'},
+ swing:{n:'Kettlebell swing',v:['Two-hand','One-hand, switch each set','One-hand'],g:'20 lb KB',k:'swing',fig:'swing',q:'kettlebell swing hardstyle form',cue:'Hinge, don\'t squat. Hike the bell back, snap the hips forward; the bell floats to chest height.'},
+ trxrow:{n:'TRX row',v:['Body at 45°','Feet further forward','Feet forward, 2 s squeeze'],k:'main',fig:'trxrow',q:'TRX row form',cue:'Body straight, pull handles to your ribs, squeeze shoulder blades together.'},
+ pullup:{n:'Pull-ups',v:['Negatives if needed: jump up, 4 s lower','Clean reps from a dead hang','2 s lower each rep'],k:'pull',fig:'pullup',q:'pull up for beginners proper form',cue:'Start from a dead hang, pull your chest to the bar, control the way down. Can\'t do one yet? Do negatives.'},
+ slrdl:{n:'Single-leg KB deadlift',v:['Toe on floor for balance','Full single-leg','3 s lower'],g:'20 lb KB',side:1,k:'main',fig:'slrdl',q:'single leg kettlebell romanian deadlift form',cue:'Soft knee, push hips back as the back leg rises, flat back. Feel the hamstring stretch.'},
+ kbrow:{n:'Single-arm KB row',v:['Normal tempo','2 s pause at top','3 s lower'],g:'20 lb KB',side:1,k:'acc',fig:'kbrow',q:'single arm kettlebell row form',cue:'Hand on a chair, flat back. Pull the bell to your hip, not your chest.'},
+ hamcurl:{n:'TRX hamstring curl',v:['Both legs','Both legs, 3 s lower','Single leg'],k:'acc',fig:'hamcurl',q:'TRX hamstring curl form',cue:'Heels in the foot cradles, lift your hips, pull heels to your butt while keeping hips high.'},
+ ytr:{n:'TRX Y–T raise',k:'acc',cap:3,fig:'ytr',q:'TRX Y raise T raise form',cue:'Arms straight, thumbs up. Alternate one rep with arms in a Y, the next in a T.'},
+ bridge:{n:'Glute bridge',v:['Both feet','Both feet, 2 s squeeze at top','Single leg'],g:'40 lb slam ball on hips',k:'acc',fig:'bridge',q:'weighted glute bridge form',cue:'Feet flat near your butt, drive through heels, squeeze glutes at the top without arching your low back.'},
+ kneetuck:{n:'TRX knee tuck',v:['Knee tuck','Knee tuck, 2 s hold','Pike (straight legs)'],k:'core',fig:'kneetuck',q:'TRX knee tuck form',cue:'Feet in the cradles, push-up position. Pull knees to chest without dropping the hips. (No TRX: lying knee raises.)'},
+ curl:{n:'Kettlebell curl',g:'15–20 lb KBs',k:'acc',cap:3,fig:'curl',q:'kettlebell bicep curl form',cue:'Elbows pinned to your sides, 3 s down, no swinging.'},
+ suitcase:{n:'Suitcase carry',g:'20 lb KB',side:1,k:'carry',cap:2,fig:'carry',q:'suitcase carry exercise form',cue:'Bell in one hand, walk tall without leaning toward it.'},
+ rotslam:{n:'Rotational slam',g:'10–20 lb slam ball',side:1,k:'power',fig:'slam',q:'slam ball rotational slam form',cue:'Ball overhead, rotate and slam it outside your foot, pivoting the back foot.'},
+ tgu:{n:'Turkish get-up',g:'Learn with a shoe on your fist, then 10 → 15 → 20 lb',side:1,k:'tgu',fig:'tgu',q:'kettlebell turkish get up step by step',cue:'Eyes on the bell and arm locked the whole time. Slow, one step at a time.'},
+ g2s:{n:'Slam ball ground-to-shoulder',g:'40 lb slam ball',k:'main',fig:'g2s',q:'sandbag ground to shoulder form',cue:'Squat, hug the ball into your lap, explode the hips and pop it onto one shoulder. Alternate shoulders.'},
+ goblet:{n:'Goblet squat',v:['Normal tempo','3 s lower','1½ reps (down, half up, down, up)'],g:'20 lb KB',k:'main',fig:'goblet',q:'kettlebell goblet squat form',cue:'Bell at your chest, elbows inside the knees at the bottom, heels down.'},
+ cleanpress:{n:'Kettlebell clean & press',g:'20 lb KB',side:1,k:'acc',fig:'cleanpress',q:'kettlebell clean and press form',cue:'Hike the bell back, zip it up close to your body into the rack, then press overhead.'},
+ dip:{n:'Chair dips',v:['Knees bent','Legs straight','Feet up on a second chair'],k:'amrap',fig:'dip',q:'chair dips proper form',cue:'Shoulders down and back; lower until upper arms are parallel to the floor.'},
+ fallout:{n:'TRX fallout',v:['Kneeling, short reach','Kneeling, full reach','Standing'],k:'core',fig:'fallout',q:'TRX fallout ab exercise form',cue:'Face away from the anchor, arms straight. Lean out with hips and ribs locked, then pull back.'},
+ emom:{n:'Slam & swing EMOM',g:'20 lb slam ball + 20 lb KB',k:'emom',fig:'slam',q:'slam ball kettlebell EMOM workout',cue:'Start a new set every minute. Odd minutes: 8 overhead slams. Even minutes: 15 swings. Rest the rest of the minute.'},
+ walk:{n:'Ruck walk',k:'walk',fig:'walk',q:'rucking for beginners',cue:'Brisk walk where you can still talk. Add a backpack with weight from week 5 (former SEAL Chadd Wright trains with a weighted vest the same way). Finish with 4–6 short, fast 20-second strides to keep your leg speed.'},
+ tpush:{n:'Push-ups, 2 minutes',k:'test',fig:'pushup',q:'navy seal PST push up standard',cue:'As many perfect reps as you can in 2 minutes. You may rest in the up position only. SEAL candidate minimum: 50.'},
+ tsit:{n:'Sit-ups, 2 minutes',k:'test',fig:'situp',q:'navy PST curl up sit up form',cue:'Knees bent, arms crossed on chest, shoulder blades to floor each rep. 2 minutes. SEAL candidate minimum: 50.'},
+ trun:{n:'1.5-mile run or brisk walk',k:'test',fig:'walk',q:'how to run 1.5 miles faster beginner',cue:'Optional. Time it and write it down; walk-run is fine. SEAL candidate minimum: 10:30, so don\'t compare yourself to that yet.'},
+ jwalk:{n:'Ruck walk',k:'walk2',fig:'walk',q:'rucking for beginners',cue:'Rogan mixes rucking into his week. Brisk pace, backpack on from week 5.'},
+ rwarm:{n:'Swings + windmills',g:'15–20 lb KB',k:'rw',fig:'swing',q:'kettlebell windmill form',cue:'How Rogan opens his kettlebell sessions: 10 two-hand swings, then 5 slow windmills per side with the bell locked overhead.'},
+ ohsq:{n:'Overhead kettlebell squat',v:['10 lb bell','15 lb bell','20 lb bell'],side:1,k:'five',fig:'ohsq',q:'single arm overhead kettlebell squat form',cue:'Lock the bell overhead, eyes on it, squat only as deep as you can keep the arm straight. Shoulders, core and hip mobility in one move.'},
+ rchin:{n:'Chin-ups',k:'five',fig:'pullup',q:'chin up proper form',cue:'Palms facing you, full hang to chin over the bar. Clean reps only.'},
+ rrow:{n:'TRX row, slow',k:'five',fig:'trxrow',q:'TRX row form',cue:'No bar yet: 3 s down each rep, feet far enough forward that 5 reps is hard.'},
+ rdip:{n:'Chair dips',k:'five',fig:'dip',q:'chair dips proper form',cue:'Feet up on a second chair if 5 reps is easy.'},
+ cst:{n:'Combat Standard (scaled)',k:'cst',cue:'Based on former SEAL Chadd Wright\'s Combat Standards Test, scaled to your gear and fitness. Do the four parts in order, nonstop, for time. Wear a backpack with 10–20 lb if you have it. Hit 60 minutes and you\'re done, finished or not.',items:[
+  {n:'1-mile run or walk',r:['','','Steady pace, don\'t sprint it'],fig:'walk',q:'chadd wright combat standards test'},
+  {n:'25 bear-hug front squats',r:['','','40 lb slam ball (real test: 135 lb barbell, unbroken)'],fig:'bearhug',q:'sandbag bear hug squat form'},
+  {n:'50 burpee pull-ups',r:['','','Burpee, then 1 pull-up (or 2 TRX rows). Real test: 100'],fig:'burpee',q:'burpee pull up form'},
+  {n:'1-mile run or walk',r:['','','Finish strong'],fig:'walk',q:'rucking for beginners'}]},
+ pyr:{n:'SEAL PT pyramid',k:'pyramid',cue:'Climb the ladder. Level 1: 1 pull, 2 push-ups, 3 sit-ups. Level 2: 2, 4, 6. Keep climbing to the top, then back down. After every 5th level do 1 min high knees (SEALs run a mile there). Rest only as long as you need.',items:[
+  {n:'Pull-ups (no bar: TRX rows, 2 per pull-up)',r:['× 1 per level','× 1 per level','× 1 per level'],fig:'pullup',q:'pull up proper form'},
+  {n:'Push-ups',r:['× 2 per level','× 2 per level','× 2 per level'],fig:'pushup',q:'push up proper form'},
+  {n:'Sit-ups',r:['× 3 per level','× 3 per level','× 3 per level'],fig:'situp',q:'sit up proper form'}]},
+ trow:{n:'Max TRX rows',k:'test',fig:'trxrow',q:'TRX row form',cue:'Feet at the same spot each test. One set, clean reps.'},
+ tpull:{n:'Max pull-ups',k:'test',fig:'pullup',q:'navy PST pull up standard',cue:'Dead hang to chin over bar, no kipping. One set. SEAL candidate minimum: 10.'},
+ tplank:{n:'Max plank',k:'test',fig:'plank',q:'forearm plank proper form',cue:'Forearms down, body in one line. Stop when the hips sag.'},
+ circ:{n:'Military circuit',k:'circuit',cue:'Go straight through every move, rest 90 s, then repeat.',items:[
+  {n:'Decline push-ups',r:['10','12','15'],fig:'decline',q:'decline push up form'},
+  {n:'Walking lunges',r:['10/side','12/side','15/side, 20 lb KB'],fig:'lunge',q:'walking lunges proper form'},
+  {n:'Burpees',r:['8','10','12'],fig:'burpee',q:'burpee proper form beginner',cue:''},
+  {n:'Mountain climbers',r:['30 s','40 s','45 s'],fig:'climber',q:'mountain climbers proper form'},
+  {n:'Pike push-ups',r:['8','10','12'],fig:'pike',q:'pike push up form'},
+  {n:'Sprint in place / high knees',r:['20 s','30 s','30 s'],fig:'highknees',q:'high knees exercise form'},
+  {n:'Plank',r:['30 s','45 s','60 s'],fig:'plank',q:'forearm plank proper form'}]}
+};
+const RX={main:[[3,'12–15'],[4,'15–20'],[4,'15–20']],acc:[[3,'12–15'],[3,'15–20'],[4,'15–20']],amrap:[[3,'max, stop 2 short'],[4,'max, stop 2 short'],[4,'max, stop 1 short']],power:[[4,'6'],[5,'6'],[6,'5']],swing:[[10,'10'],[8,'12'],[7,'15']],tgu:[[3,'1'],[4,'1'],[4,'1']],carry:[[3,'30 m'],[3,'40 m'],[4,'40 m']],core:[[3,'8–10'],[3,'10–12'],[3,'12–15']],pull:[[3,'3'],[4,'4'],[5,'5']],walk2:[[1,'20 min'],[1,'20 min, 10 lb pack'],[1,'20 min, 20 lb pack']],five:[[3,'5'],[4,'5'],[5,'5']],rw:[[2,''],[2,''],[2,'']],cst:[[1,''],[1,''],[1,'']],pyramid:[[9,'1 → 5 → 1'],[9,'1 → 5 → 1'],[13,'1 → 7 → 1']],emom:[[1,'12 min'],[1,'16 min'],[1,'16 min']],walk:[[1,'30 min'],[1,'35 min, 10 lb pack'],[1,'35 min, 20 lb pack']],circuit:[[3,''],[4,''],[4,'']],test:[[1,'max'],[1,'max'],[1,'max']]};
+const REST={walk2:0,five:60,rw:30,cst:0,pyramid:0,pull:120,main:90,acc:60,amrap:90,power:60,swing:0,tgu:60,carry:60,core:60,emom:0,walk:0,circuit:90,test:0};
+const DAYS={
+ A:{t:'Push + legs',ex:[['pushup','bss'],['trxpress','ohp'],['bearhug','bridge'],'ohslam']},
+ B:{t:'Pull + hinge',ex:['swing',['ROW','slrdl'],['kbrow','hamcurl'],['ytr','curl'],'suitcase']},
+ C:{t:'Military circuit + power',ex:['rotslam','circ']},
+ D:{t:'Kettlebell strength',ex:['tgu',['g2s','dip'],['goblet','kneetuck'],['cleanpress','fallout']]},
+ E:{t:'Conditioning (optional)',ex:['emom','walk']},
+ T:{t:'Test day (SEAL PST style)',ex:['tpush','tsit','TROW','trun']},
+ X:{t:'Combat Standard finale',ex:['cst']},
+ J:{t:'Rogan kettlebell session (optional)',ex:['rwarm',['ohsq','RCHIN','rdip'],'jwalk']},
+ S:{t:'SEAL PT pyramid + power',ex:['rotslam','pyr']},
+ R:{t:'Recovery day'}
+};
+const SCHED=['A','B','R','C','D','E','R'];
+const BLK=['Foundation','Build','Strength'];
+const RIR=['Stop each set 2–3 reps short of failure. Learn the moves.','Stop each set 1–2 reps short of failure.','Last set of each exercise: 0–1 reps short of failure.'];
+const typeOf=(w,d)=>(d===5&&(w===3||w===7||w===11))?'T':(d===5&&[1,5,9].includes(w))?'J':(d===3&&w===11)?'X':(d===3&&[4,6,8,10].includes(w))?'S':SCHED[d];
+const deload=w=>w===3||w===7;
+const exGroups=t=>(DAYS[t].ex||[]).map(g=>(Array.isArray(g)?g:[g]).flatMap(id=>id==='ROW'?[st.bar?'pullup':'trxrow']:id==='RCHIN'?[st.bar?'rchin':'rrow']:id==='TROW'?(st.bar?['tpull','trow']:['trow']):[id])).flatMap(g=>g.length>1&&EX[g[0]].k==='test'?g.map(x=>[x]):[g]);
+const exList=t=>exGroups(t).flat();
+const WORK={five:30,rw:60,main:50,acc:45,amrap:40,power:20,tgu:120,carry:60,core:40,pull:30,test:60};
+const wk=id=>{const E=EX[id];return(WORK[E.k]||45)*(E.side&&E.k!=='tgu'?2:1)};
+const grpRest=g=>g.every(id=>EX[id].cap)?45:g.some(id=>EX[id].k==='main'||EX[id].k==='pull'||EX[id].k==='amrap')?75:60;
+function est(w,d){const t=typeOf(w,d);if(t==='R')return 0;let s=t==='E'?180:480;
+ exGroups(t).forEach(g=>{if(g.length===1){const id=g[0],k=EX[id].k,R=rx(id,w);
+   if(k==='swing')s+=R.s*60;else if(k==='emom'||k==='walk'||k==='walk2')s+=parseInt(R.r)*60;else if(k==='circuit')s+=R.s*360;else if(k==='cst')s+=47*60;else if(k==='pyramid'){const N=(R.s+1)/2;s+=N*N*18+R.s*20+Math.floor(R.s/5)*60}else if(k==='test')s+=240;else s+=R.s*(wk(id)+REST[k])}
+  else{const n=Math.max(...g.map(id=>rx(id,w).s));g.forEach(id=>s+=rx(id,w).s*wk(id));s+=n*(20*(g.length-1)+grpRest(g))}});
+ return Math.round(s/60)}
+function rx(e,w){const b=Math.floor(w/4),k=EX[e].k;let[s,r]=RX[k][b];
+ if(k!=='swing'&&k!=='cst'&&k!=='pyramid'&&k!=='emom'&&k!=='walk'&&k!=='walk2'&&k!=='test'){if(w===0)s=Math.max(2,s-1);if(deload(w))s=Math.max(1,Math.ceil(s/2))}
+ if(deload(w)&&k==='swing')s=5;
+ if(EX[e].cap)s=Math.min(s,EX[e].cap);
+ return{s,r,b}}
+const key=(w,d,i)=>w+'-'+d+'-'+i;
+function dayDone(w,d){const t=typeOf(w,d);if(t==='R')return false;const L=exList(t);if(!L.length)return false;return L.every((e,i)=>(st.done[key(w,d,i)]||0)>=rx(e,w).s)}
+
+/* ---------- figure renderer ---------- */
+const LIMBS=[['far',['p','k2','f2']],['far',['n','e2','w2']],['near',['n','p']],['near',['p','k1','f1']],['near',['n','e1','w1']]];
+let figs=[];
+function makeFig(box,id){const F=FIG[id];if(!F)return;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 -20 120 108');svg.setAttribute('preserveAspectRatio','xMidYMid meet');svg.setAttribute('aria-hidden','true');
+ let bg='<line x1="0" y1="85.5" x2="120" y2="85.5" stroke="var(--fig2)" stroke-width="1.5"/>';
+ F[2].forEach(p=>{if(p.t==='chair')bg+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="3" fill="var(--khaki)"/><line x1="${p.x+2}" y1="${p.y}" x2="${p.x+2}" y2="85" stroke="var(--khaki)" stroke-width="2.5"/><line x1="${p.x+p.w-2}" y1="${p.y}" x2="${p.x+p.w-2}" y2="85" stroke="var(--khaki)" stroke-width="2.5"/>`;
+  if(p.t==='bar')bg+='<line x1="34" y1="-6" x2="86" y2="-6" stroke="var(--khaki)" stroke-width="3" stroke-linecap="round"/>';
+  if(p.t==='trx')bg+=`<circle cx="${p.from[0]}" cy="${p.from[1]}" r="2.5" fill="var(--olive2)"/>`});
+ svg.innerHTML=bg;
+ const parts=[];
+ F[2].forEach(p=>{if(p.t==='trx'){const l=document.createElementNS(ns,'line');l.setAttribute('stroke','#d4a017');l.setAttribute('stroke-width','2');svg.appendChild(l);parts.push({p,el:l})}});
+ const lines=LIMBS.map(([c,j])=>{const pl=document.createElementNS(ns,'polyline');pl.setAttribute('fill','none');pl.setAttribute('stroke',c==='far'?'var(--fig2)':'var(--fig)');pl.setAttribute('stroke-width',j.length===2?6:5);pl.setAttribute('stroke-linecap','round');pl.setAttribute('stroke-linejoin','round');svg.appendChild(pl);return{j,el:pl}});
+ const head=document.createElementNS(ns,'circle');head.setAttribute('r','6.5');head.setAttribute('fill','var(--fig)');svg.appendChild(head);
+ F[2].forEach(p=>{if(p.t==='kb'){const g=document.createElementNS(ns,'g');g.innerHTML='<circle r="5" fill="var(--or)"/><path d="M-3 -4 a3 3 0 0 1 6 0" fill="none" stroke="var(--or)" stroke-width="2"/>';svg.appendChild(g);parts.push({p,el:g})}
+  if(p.t==='ball'){const c=document.createElementNS(ns,'circle');c.setAttribute('r',p.r);c.setAttribute('fill','#2f3326');c.setAttribute('stroke','var(--or)');c.setAttribute('stroke-width','1.5');svg.appendChild(c);parts.push({p,el:c})}});
+ box.appendChild(svg);figs.push({F,lines,head,parts,off:Math.random()*6})}
+function pose(f,t){const A=f.F[0],B=f.F[1],q={};for(const k in A)q[k]=[A[k][0]+(B[k][0]-A[k][0])*t,A[k][1]+(B[k][1]-A[k][1])*t];
+ f.lines.forEach(l=>l.el.setAttribute('points',l.j.map(k=>q[k].join(',')).join(' ')));
+ f.head.setAttribute('cx',q.h[0]);f.head.setAttribute('cy',q.h[1]);
+ f.parts.forEach(({p,el})=>{const j=q[p.at];if(!j)return;const x=j[0]+(p.dx||0),y=j[1]+(p.dy||0);
+  if(p.t==='trx'){el.setAttribute('x1',p.from[0]);el.setAttribute('y1',p.from[1]);el.setAttribute('x2',j[0]);el.setAttribute('y2',j[1])}
+  else if(p.t==='ball'){el.setAttribute('cx',x);el.setAttribute('cy',y)}
+  else el.setAttribute('transform',`translate(${x},${y})`)})}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(ms){figs.forEach(f=>{if(!f.head.isConnected)return;const ph=Math.sin(ms/700+f.off);pose(f,Math.min(1,Math.max(0,.5+ph*.75)))});if(!still)requestAnimationFrame(loop)}
+
+/* ---------- render grid ---------- */
+let sel=st.sel;
+if(!sel){const i=Math.max(0,Math.min(83,todayIdx()));sel={w:Math.floor(i/7),d:i%7}}
+function drawGrid(){const ti=todayIdx();let h='<span></span>'+['M','T','W','T','F','S','S'].map(x=>`<span class="hd">${x}</span>`).join('');
+ for(let w=0;w<12;w++){if(w%4===0)h+=`<div class="blk">Weeks ${w+1}–${w+4} · ${BLK[w/4]}</div>`;
+  h+=`<span class="wk">W${w+1}</span>`;
+  for(let d=0;d<7;d++){const t=typeOf(w,d),c=['cell',t];if(dayDone(w,d))c.push('done');if(w*7+d===ti)c.push('today');if(sel.w===w&&sel.d===d)c.push('sel');
+   h+=`<button type="button" class="${c.join(' ')}" data-w="${w}" data-d="${d}" aria-label="Week ${w+1} day ${d+1}">${t==='R'?'–':t}</button>`}}
+ $('grid').innerHTML=h}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;sel={w:+b.dataset.w,d:+b.dataset.d};st.sel=sel;save();drawGrid();drawDay();if(innerWidth<960)$('day').scrollIntoView({behavior:'smooth'})});
+
+/* ---------- render day ---------- */
+const tb=(m,v,txt,l,c='')=>`<button type="button" class="tbtn${c}" data-m="${m}" data-v="${v}" data-l="${esc(l)}">⏱ ${txt}</button>`;
+function tbtnFor(id,E,R,rest){const k=E.k,n=E.n;
+ if(k==='swing')return tb('emom',R.s,`EMOM ${R.s} min`,n+': new set each minute');
+ if(k==='emom'){const m=parseInt(R.r);return tb('emom',m,`EMOM ${m} min`,'Odd min: slams · even min: swings')}
+ if(k==='walk'||k==='walk2'){const m=parseInt(R.r);return tb('cd',m*60,`${m} min`,n)}
+ if(k==='cst'||k==='pyramid')return tb('sw',0,'Start clock',n+': stopwatch');
+ if(k==='test')return id==='tpush'||id==='tsit'?tb('cd',120,'2:00 test',n):id==='tplank'||id==='trun'?tb('sw',0,'Stopwatch',n):tb('cd',180,'Rest 3 min','Rest before next test');
+ if(k==='circuit')return tb('cd',90,'Rest 90 s','Rest between rounds');
+ return rest>0?tb('cd',rest,`Rest ${rest} s`,'Rest after '+n):tb('cd',20,'Switch 20 s','Move to the next exercise')}
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const PREP=['Bend and reach','Rear lunge','High jumper','Rower','Squat bender','Windmill','Forward lunge','Prone row','Bent-leg body twist','Push-up'];
+const MOB=['Couch stretch (hip flexors), 60 s/side','Figure-4 or pigeon (glutes), 60 s/side','Standing hamstring stretch, 60 s','Wall calf stretch, 45 s/side','Doorway chest stretch, 45 s/side','Child\'s pose, 60 s'];
+const RECOV=['Overhead arm pull','Rear lunge','Extend and flex','Thigh stretch','Single-leg over'];
+function drawDay(){figs=[];const{w,d}=sel,t=typeOf(w,d),D=DAYS[t],b=Math.floor(w/4);
+ const date=parse(st.start);date.setDate(date.getDate()+w*7+d);
+ let h=`<div class="dayhd"><div><p class="meta">Week ${w+1} · ${DN[d]} ${date.toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${BLK[b]}${deload(w)?' · <span class="pill">Deload week</span>':''}</p><p class="meta">${t==='R'?'':`About <b>${est(w,d)} min</b> including warm-up${t==='E'?' (do the walk any time)':''}`}</p><h2>${t==='R'?'':t+' · '}${D.t}</h2></div></div>`;
+ if(t==='R'){h+=`<p>Rest is part of the program. Take a 20–40 min easy walk, then do the Army recovery drill: hold each stretch 20–30 s per side.</p><div class="drill"><ol>${RECOV.map(x=>`<li>${x}</li>`).join('')}</ol><a class="vid s" href="${yt('army recovery drill')}">▶ Watch recovery drill</a></div>`;
+  h+=`<div class="drill"><b>Goggins-style mobility (10 min)</b><p>David Goggins credits daily stretching with fixing his injuries. Breathe slowly into each hold.</p><ol>${MOB.map(x=>`<li>${x}</li>`).join('')}</ol><a class="vid s" href="${yt('david goggins stretching routine')}">▶ Watch stretching demos</a></div>`;
+  h+=`<div class="drill"><b>Optional: Rogan-style sauna and cold</b><p>Rogan pairs a hot sauna with a cold plunge. If you have access: 15–20 min sauna, then a 1–3 min cold shower or plunge. Keep the cold on rest days or hours away from lifting, because cold water right after strength training has been shown to blunt muscle growth. On retatrutide, drink extra water with electrolytes and skip the sauna if you feel light-headed.</p></div>`;
+  if(d===2)h+=`<div class="drill"><b>Optional: grease the groove</b><p>Goggins built his pull-ups with sets spread across the whole day. Do 5 sets of push-ups at half your last test number, hours apart. Never to failure. Pull-up bar? Add 5 sets of half your max pull-ups.</p></div>`;
+  $('day').innerHTML=h;return}
+ h+=`<p class="meta">${t==='T'?'Modeled on the Navy SEAL Physical Screening Test (PST). Warm up, rest 3 min between events, and compare against your last test, not the SEAL numbers. Goggins\' 40% rule: when your mind says you\'re done, you usually have more in the tank. That applies to effort, never to sharp pain or dizziness.':t==='E'?'Optional. Skip it if you\'re sore or short on sleep.':t==='J'?'Joe Rogan\'s kettlebell session from his Onnit e-book, adapted to your gear. His rule: pick a load you could do 7–8 times and do 5. Never to failure, every rep clean.':t==='X'?'Your graduation workout. Pace yourself: the goal is to finish moving, not to redline in the first mile. When it gets ugly, remember Goggins\' 40% rule: you have more left than your mind says.':RIR[b]}</p>`;
+ h+=`<details class="drill"><summary>Warm-up: Army preparation drill (5 min)</summary><p>5 slow reps of each:</p><ol>${PREP.map(x=>`<li>${x}</li>`).join('')}</ol><a class="vid s" href="${yt('army preparation drill')}">▶ Watch preparation drill</a></details>`;
+ let i=-1,gn=0;
+ exGroups(t).forEach(g=>{const ss=g.length>1;if(ss){gn++;const n=Math.max(...g.map(id=>rx(id,w).s));h+=`<div class="ss"><b>Superset ${gn}</b>: do one set of ${g.map((_,p)=>String.fromCharCode(64+gn)+(p+1)).join(', then ')}, back to back, then rest ${grpRest(g)} s. Repeat ${n}×.</div>`}
+ g.forEach((id,pos)=>{i++;const E=EX[id],R=rx(id,w),k=key(w,d,i),done=st.done[k]||0;
+  const rest=ss?(pos===g.length-1?grpRest(g):0):REST[E.k];const tag=ss?`<span class="tag">${String.fromCharCode(64+gn)}${pos+1}</span> `:'';
+  const vn=E.v?E.v[b]:'';const side=E.side?'/side':'';
+  let rxt;if(E.k==='circuit')rxt=`${R.s} rounds`;else if(E.k==='rw')rxt='2 easy rounds';else if(E.k==='five')rxt=`${R.s} × 5${side} · never to failure`;else if(E.k==='cst')rxt='For time · 60-minute cap';else if(E.k==='pyramid')rxt=`${R.r} · ${R.s} levels`;else if(E.k==='swing')rxt=`${R.s} sets × ${R.r} · start a set every minute`;else if(E.k==='emom'||E.k==='walk'||E.k==='walk2')rxt=R.r;else if(E.k==='test')rxt='1 set, max';else rxt=`${R.s} × ${R.r}${side}`;
+  if(deload(w)&&E.k!=='circuit'&&E.k!=='pyramid'&&E.k!=='cst'&&E.k!=='test')rxt+=' · lighter effort';
+  h+=`<article class="ex"><div>${E.fig?`<div class="figbox" data-fig="${E.fig}"></div>`:''}</div><div>
+   <h3>${tag}${E.n}${vn?` <span class="v">${vn}</span>`:''}</h3>
+   <p class="rx">${rxt}${E.g?` <span class="g">· ${E.g}</span>`:''}</p>
+   <p class="cue">${E.cue}</p>`;
+  if(E.items)h+=`<div class="sublist">${E.items.map(it=>`<div class="ex sub"><div class="figbox" data-fig="${it.fig}"></div><div><h3 style="font-size:18px">${it.n}</h3><p class="rx">${it.r[b]}</p><div class="row">${/^(\d+) s/.test(it.r[b])?tb('cd',parseInt(it.r[b]),it.r[b].replace(' s',' s'),it.n,' s'):''}<a class="vid s" href="${yt(it.q)}">▶ Watch demo</a></div></div></div>`).join('')}</div><p class="meta">${E.k==='cst'?'Tap the circle when you finish and write your time below.':`Tap a circle after each full ${E.k==='pyramid'?'level':'round'}.`}</p>`;
+  h+=`<div class="sets">${Array.from({length:R.s},(_,j)=>`<button type="button" class="dot${j<done?' on':''}" data-k="${k}" data-j="${j}" data-r="${rest}" aria-label="Set ${j+1}">${j+1}</button>`).join('')}</div>
+   <div class="row"><input data-l="${k}" placeholder="${E.k==='test'?'Your result':'Weight / reps / notes'}" value="${esc(st.load[k]||'')}">${tbtnFor(id,E,R,rest)}<a class="vid" href="${yt(E.q)}">▶ Watch demo</a></div></div></article>`})});
+ h+=`<p class="meta" style="margin-top:12px">Finish with the recovery drill: ${RECOV.join(', ')}.</p>`;
+ $('day').innerHTML=h;
+ $('day').querySelectorAll('.figbox').forEach(bx=>makeFig(bx,bx.dataset.fig));
+ if(still)figs.forEach(f=>pose(f,1))}
+$('day').addEventListener('click',e=>{const tb=e.target.closest('.tbtn');if(tb){run(tb.dataset.m,+tb.dataset.v,tb.dataset.l);return}const b=e.target.closest('.dot');if(!b)return;const k=b.dataset.k,j=+b.dataset.j,cur=st.done[k]||0;
+ st.done[k]=j<cur?j:j+1;save();
+ b.parentNode.querySelectorAll('.dot').forEach((x,i)=>x.classList.toggle('on',i<st.done[k]));
+ if(st.done[k]>cur&&+b.dataset.r>0)startT(+b.dataset.r);drawGrid()});
+$('day').addEventListener('input',e=>{const k=e.target.dataset.l;if(k==null)return;st.load[k]=e.target.value;save()});
+
+/* ---------- timer ---------- */
+let T=null,tick=null,ac=null;
+const fmt=x=>{x=Math.max(0,Math.floor(x));const h=Math.floor(x/3600),m=Math.floor(x%3600/60),q=x%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(q).padStart(2,'0')};
+function unlock(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+function beep(n=3){try{unlock();for(let i=0;i<n;i++){const g=ac.createGain(),os=ac.createOscillator();os.frequency.value=880;g.gain.value=.25;os.connect(g).connect(ac.destination);os.start(ac.currentTime+i*.25);os.stop(ac.currentTime+i*.25+.15)}}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function run(mode,v,label){unlock();clearInterval(tick);T={mode,v,start:Date.now(),last:-1};$('tl').textContent=label||'';$('tt').className='t run';step();tick=setInterval(step,250)}
+function step(){if(!T)return;const el=(Date.now()-T.start)/1000;let txt;
+ if(T.mode==='cd'){const left=Math.ceil(T.v-el);if(left<=0){done('GO');return}txt=fmt(left)}
+ else if(T.mode==='emom'){const m=Math.floor(el/60);if(m>=T.v){done('DONE');return}if(m!==T.last){if(T.last>=0)beep(2);T.last=m}txt=(m+1)+'/'+T.v+' '+fmt(60-el%60)}
+ else txt=fmt(el);
+ $('tt').textContent=txt}
+function done(w){clearInterval(tick);T=null;$('tt').className='t go';$('tt').textContent=w;beep(3)}
+function startT(x){run('cd',x,'Resting…')}
+$('timer').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tstop'){clearInterval(tick);T=null;$('tt').className='t';$('tt').textContent='0:00';$('tl').textContent='Stopped.';return}run('cd',+b.dataset.s,'Resting…')});
+
+/* ---------- music ---------- */
+const PRE=[['Beast Mode','https://open.spotify.com/search/beast%20mode%20workout'],['Hip-hop workout','https://open.spotify.com/search/workout%20hip%20hop'],['Rock workout','https://open.spotify.com/search/rock%20workout']];
+const EMBED=!/claude|anthropic/i.test(location.hostname)&&location.protocol!=='file:';
+const embedSrc=u=>{const m=u.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|artist|track|show|episode)\/([A-Za-z0-9]+)/);return m?`https://open.spotify.com/embed/${m[1]}/${m[2]}?theme=0`:null};
+function drawPlayer(){const el=$('player');el.textContent='';if(!EMBED||!st.now)return;const src=embedSrc(st.now);if(!src)return;
+ const f=document.createElement('iframe');f.src=src;f.height='152';f.title='Spotify player';f.style.cssText='width:100%;max-width:620px;border:0;border-radius:12px;margin-top:12px;display:block';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';el.appendChild(f)}
+if(EMBED){const pm=$('plmsg');if(pm)pm.textContent='Tap a saved playlist to play it right here. Log in to Spotify in this browser for full songs (otherwise Spotify plays 30-second previews). In Spotify: Share → Copy link, then paste above.'}
+function drawMusic(){const m=$('music');m.textContent='';
+ const mk=(name,url,alt,i)=>{const a=document.createElement('a');a.className='chip'+(alt?' alt':'');a.href=url;a.textContent='▶ '+name;
+  if(i!=null){const x=document.createElement('span');x.className='x';x.textContent='✕';x.title='Remove';x.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();st.lists.splice(i,1);save();drawMusic()});a.appendChild(x)}m.appendChild(a)};
+ st.lists.forEach((p,i)=>mk(p.name,p.url,false,i));
+ if(EMBED)[...m.querySelectorAll('a.chip:not(.alt)')].forEach((a,i)=>a.addEventListener('click',ev=>{if(ev.target.classList.contains('x'))return;ev.preventDefault();st.now=st.lists[i].url;save();drawPlayer()}));
+ PRE.forEach(p=>mk(p[0],p[1],true));
+ mk('Open Spotify','https://open.spotify.com/',true)}
+$('addpl').addEventListener('submit',e=>{e.preventDefault();let u=$('plurl').value.trim();const n=$('plname').value.trim()||'My playlist';
+ const m=u.match(/^spotify:(playlist|album|artist|track):([A-Za-z0-9]+)$/);if(m)u=`https://open.spotify.com/${m[1]}/${m[2]}`;
+ if(!/^https:\/\/open\.spotify\.com\/[A-Za-z0-9_\-\/?=&%.]+$/.test(u)){$('plmsg').textContent='That doesn\'t look like a Spotify link. In Spotify tap ⋯ → Share → Copy link, then paste it here.';return}
+ st.lists.unshift({name:n.slice(0,40),url:u});st.now=u;save();drawPlayer();$('plurl').value='';$('plname').value='';$('plmsg').textContent='Saved. Tap it to start the music.';drawMusic()});
+
+/* ---------- fuel + settings ---------- */
+function prot(){const lb=parseFloat($('bw').value);if(!(lb>60&&lb<700)){$('prot').textContent='—';return}const kg=lb/2.2046,lo=Math.round(kg*1.6),hi=Math.round(kg*2.2);
+ $('prot').textContent=lo+'–'+hi+' g';$('protm').textContent=`About ${Math.round(lo/4)}–${Math.round(hi/4)} g per meal over 4 meals. 1.6–2.2 g per kg (0.73–1 g per lb).`}
+$('bw').value=st.bw||'';prot();
+$('bw').addEventListener('input',()=>{st.bw=$('bw').value;save();prot()});
+$('start').value=st.start;
+$('start').addEventListener('change',()=>{if(!$('start').value)return;st.start=$('start').value;const i=Math.max(0,Math.min(83,todayIdx()));sel={w:Math.floor(i/7),d:i%7};st.sel=sel;save();drawGrid();drawDay()});
+$('bar').checked=!!st.bar;
+$('bar').addEventListener('change',()=>{st.bar=$('bar').checked;save();drawGrid();drawDay()});
+let armed=false;
+$('reset').addEventListener('click',()=>{if(!armed){armed=true;$('reset').textContent='Tap again to clear everything';$('resetmsg').textContent='This clears every checked set and note.';return}
+ st.done={};st.load={};save();armed=false;$('reset').textContent='Clear all checkmarks';$('resetmsg').textContent='Cleared.';drawGrid();drawDay()});
+
+drawMusic();drawPlayer();drawGrid();drawDay();
+if(!still)requestAnimationFrame(loop);
+}
+</script>
+
+</body>
+</html>
