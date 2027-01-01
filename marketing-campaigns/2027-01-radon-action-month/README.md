@@ -4,7 +4,7 @@
 |---|---|
 | Flyers, 8.5 x 11 | `flyers/`. PRESS has bleed and crop marks for a print shop. PROOF and PNG are for email and screens. |
 | Extra flyers for any market (home buyers, agents, myths, know your number) | `flyers/back-pocket/`, built by `flyer-source/extra.js` |
-| Social post for all markets, feed and story sizes | `social/`, built by `flyer-source/social.js` |
+| Social posts, one every other day from January 3 to 31, in feed and story sizes | `social/`, built by `flyer-source/social.js`. Captions are in `Radon_Social_Calendar_and_Captions.pdf`. |
 | Email kit to send to a market | `Silverhouse-Radon-Month-Kit.md` |
 | Flyer wording by market | `flyer-source/markets.json` |
 | Email wording | `email-kit/email-template.txt` |
