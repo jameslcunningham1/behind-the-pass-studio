@@ -10,7 +10,7 @@ January is National Radon Action Month. Each weekday this finds homes just liste
 2. Open the Claude desktop app and sign in. Open the Code tab, attach this file and type: **Set this up for me.**
 3. Answer Claude's questions. Sign in to Google and FIRE Hub yourself when asked.
 4. Read the preview email in your inbox and look over the list. Nothing goes to agents until you say yes.
-5. When an agent answers, reply yourself the same day. Send them the radon flyer if they want something to share.
+5. When an agent answers, reply yourself the same day. If they want something to share, send the PROOF version of your market's radon flyer. Never send an agent the PRESS version: it has cut marks and is only for the print shop.
 
 ---
 
