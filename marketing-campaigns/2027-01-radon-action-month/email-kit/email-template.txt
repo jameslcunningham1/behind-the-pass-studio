@@ -1,0 +1,21 @@
+Hi [First Name],
+
+I'm {{NAME}}, {{TITLE}} with Silverhouse in {{MARKET}}. I saw your listing at [Address].
+
+January is National Radon Action Month, so buyers may ask about it. {{LOCAL_FACT}} A 48-hour test is the only way to know for a specific home, and if it comes back high, it can be fixed.
+
+Do you have a buyer or seller who needs a radon test this month?
+
+If you'd rather not hear from me, just reply "no thanks" and I won't email again.
+
+--
+Very respectfully,
+
+{{NAME}}
+{{TITLE}}
+Silverhouse
+Cell: {{CELL}}
+Email: {{EMAIL}}
+{{MAILING_ADDRESS}}
+Radon Testing in {{MARKET}} | Silverhouse
+https://www.silverhouseinspections.com/{{PAGE}}

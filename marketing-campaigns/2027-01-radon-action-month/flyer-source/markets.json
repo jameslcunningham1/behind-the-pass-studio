@@ -1,0 +1,38 @@
+{
+  "Nashville": {
+    "url": "www.silverhouseinspections.com/nashville",
+    "big": "1 in 4",
+    "fact": "Tennessee homes that used a free state test kit came back above EPA’s action level.",
+    "source": "Tennessee Dept. of Environment and Conservation",
+    "offer": "Add a 48-hour radon test to your home inspection.",
+    "cities": ["Nashville", "Franklin", "Brentwood", "Hendersonville", "Mount Juliet", "Murfreesboro"],
+    "phone": ""
+  },
+  "Memphis": {
+    "url": "www.silverhouseinspections.com/memphis",
+    "big": "All 95",
+    "fact": "Tennessee counties have had homes test above EPA’s action level, including Shelby County.",
+    "source": "Tennessee Dept. of Environment and Conservation",
+    "offer": "Add a 48-hour radon test to your home inspection.",
+    "cities": ["Memphis", "Germantown", "Collierville", "Bartlett", "Southaven", "Olive Branch"],
+    "phone": ""
+  },
+  "Raleigh": {
+    "url": "www.silverhouseinspections.com",
+    "big": "All 100",
+    "fact": "North Carolina counties have had homes with elevated radon, including Wake County.",
+    "source": "North Carolina Dept. of Health and Human Services",
+    "offer": "Book a 48-hour radon test for your home.",
+    "cities": ["Raleigh and the surrounding area"],
+    "phone": ""
+  },
+  "Springfield": {
+    "url": "www.silverhouseinspections.com/springfield",
+    "big": "1 in 3",
+    "fact": "Missouri homes tested for radon came back above EPA’s action level.",
+    "source": "Missouri Dept. of Health and Senior Services",
+    "offer": "Add a 48-hour radon test to your home inspection.",
+    "cities": ["Springfield", "Nixa", "Ozark", "Republic"],
+    "phone": ""
+  }
+}

@@ -1,0 +1,18 @@
+{
+ "Nashville": {"page": "nashville", "timezone": "America/Chicago",
+  "local_fact": "The state says about 1 in 4 Tennessee homes that use its free test kits come back above EPA's action level.",
+  "cities": ["Nashville, TN", "Franklin, TN", "Brentwood, TN", "Hendersonville, TN", "Mount Juliet, TN", "Murfreesboro, TN"],
+  "counties": ["Davidson, TN", "Williamson, TN", "Sumner, TN", "Wilson, TN", "Rutherford, TN"]},
+ "Springfield": {"page": "springfield", "timezone": "America/Chicago",
+  "local_fact": "The state says 1 in 3 Missouri homes tested came back above EPA's action level.",
+  "cities": ["Springfield, MO", "Nixa, MO", "Ozark, MO", "Republic, MO"],
+  "counties": ["Greene, MO", "Christian, MO"]},
+ "Memphis": {"page": "memphis", "timezone": "America/Chicago",
+  "local_fact": "Levels are usually lower here than in East Tennessee, but the state has found homes above EPA's action level in every Tennessee county.",
+  "cities": ["Memphis, TN", "Germantown, TN", "Collierville, TN", "Bartlett, TN"],
+  "counties": ["Shelby, TN"]},
+ "Raleigh": {"page": "", "timezone": "America/New_York",
+  "local_fact": "The state says homes with elevated radon have been found in all 100 North Carolina counties.",
+  "cities": ["Raleigh, NC", "Cary, NC", "Apex, NC", "Wake Forest, NC", "Garner, NC", "Holly Springs, NC"],
+  "counties": ["Wake, NC"]}
+}

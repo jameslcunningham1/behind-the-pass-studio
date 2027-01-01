@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Silverhouse radon flyer</title><style>
+@font-face{font-family:Oswald;font-weight:600;src:url(fonts/oswald-latin-600-normal.woff2)}
+@font-face{font-family:Oswald;font-weight:700;src:url(fonts/oswald-latin-700-normal.woff2)}
+@font-face{font-family:Raleway;font-weight:600;src:url(fonts/raleway-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--k:#0d0d0d;--p:#161616;--c:#00d5d1;--s:#d8d8d8}
+body{background:var(--k);color:#fff;font:400 15px/1.5 Inter;-webkit-print-color-adjust:exact}
+/* press: 9.25 x 11.75 sheet with 0.125in bleed and crop marks. proof: 8.5 x 11 trim size */
+#sheet{position:relative;width:8.5in;height:11in;overflow:hidden;background:var(--k)}
+.press #sheet{width:9.25in;height:11.75in}
+#page{position:absolute;left:0;top:0;width:8.5in;height:11in;display:flex;flex-direction:column}
+.press #page{left:.375in;top:.375in}
+#rule{position:absolute;left:0;right:0;height:2px;background:var(--c);top:1.25in}
+.press #rule{top:1.625in}
+.m{display:none;position:absolute;background:#fff}.press .m{display:block}
+header{height:1.25in;flex:none;overflow:hidden;text-align:center}
+header img{width:4.5in;margin-top:-.44in}
+main{padding:.2in .7in 0;flex:1;display:flex;flex-direction:column}
+.tag{align-self:flex-start;border:1px solid var(--c);color:var(--c);font:600 13.5px/1 Raleway;letter-spacing:2.2px;padding:8px 14px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:.2in;margin-top:.13in}
+h1{font:700 56px/1.1 Oswald;text-transform:uppercase}h1 b{color:var(--c);display:block;font-weight:700}
+.sub{font-size:16px;color:var(--s);margin-top:.1in;max-width:3.95in}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:.24in;border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a}
+.stats div{padding:.13in .16in .14in}.stats div+div{border-left:1px solid #3a3a3a}
+.stats div:first-child{padding-left:0}
+.stats strong{display:block;font:600 35px/1.25 Oswald}.stats span{display:block;font-size:13.5px;line-height:1.45;color:var(--s)}
+.local{background:var(--p);border-left:3px solid var(--c);display:flex;align-items:center;gap:.28in;padding:.13in .28in;margin-top:.24in}
+.local strong{font:700 46px/1.2 Oswald;color:var(--c);white-space:nowrap}.local span{font-size:17px;line-height:1.4}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.25in;margin-top:.24in}
+h2{font:600 19px/1.3 Oswald;letter-spacing:.5px;text-transform:uppercase}.steps p{font-size:13.5px;line-height:1.45;color:var(--s);margin-top:2px}
+.cta{background:var(--c);color:var(--k);display:flex;align-items:center;justify-content:space-between;padding:.13in .16in .13in .24in;margin-top:auto}
+.cta h3{text-wrap:balance;font:600 27px/1.25 Oswald;text-transform:uppercase}.cta p{font-weight:600;font-size:15.5px;margin-top:3px}
+#qr{background:#fff;padding:7px;width:1.02in;height:1.02in;flex:none}#qr svg{display:block;width:100%;height:100%}
+footer{text-align:center;padding:.1in 0 .28in;color:#a5a5a5}
+footer .c{font-size:13px;color:var(--s)}footer .f{font-size:10px;line-height:1.45;margin-top:5px}
+</style></head><body><div id="sheet"><div id="rule"></div><div id="page">
+<header><img src="logo.svg" alt="Silverhouse Home Inspections"></header>
+<main>
+<div class="tag">JANUARY IS NATIONAL RADON ACTION MONTH</div>
+<div class="hero"><div><h1>You can’t see it. <b>You can test for it.</b></h1>
+<p class="sub">Radon is a radioactive gas with no color and no smell. It comes up from the soil and can build up inside any home, new or old.</p></div>
+<svg width="252" height="252" viewBox="0 0 252 252" fill="none" style="flex:none" aria-hidden="true">
+<path d="M0 176H52M200 176H252" stroke="#a5a5a5" stroke-width="2"/>
+<path d="M34 96 126 24l92 72" stroke="#00d5d1" stroke-width="6" stroke-linejoin="miter"/>
+<path d="M52 84V214H200V84" stroke="#d8d8d8" stroke-width="4"/><path d="M52 150H200" stroke="#d8d8d8" stroke-width="2"/>
+<path d="M112 72h28v28h-28zM126 72v28M112 86h28" stroke="#00d5d1" stroke-width="3"/>
+<g id="dots" fill="#00d5d1"></g>
+<g stroke="#00d5d1" stroke-width="3"><path d="M84 244V192M77 200l7-9 7 9M126 244V182M119 190l7-9 7 9M168 244V192M161 200l7-9 7 9"/></g>
+</svg></div>
+<div class="stats"><div><strong>21,000</strong><span>lung cancer deaths a year in the U.S. are linked to radon, EPA estimates.</span></div>
+<div><strong>No. 1 cause</strong><span>of lung cancer among people who don’t smoke. Overall, only smoking causes more.</span></div>
+<div><strong>1 in 15</strong><span>U.S. homes has a high radon level. Your neighbor’s result can’t tell you yours.</span></div></div>
+<div class="local"><strong id="big"></strong><span id="fact"></span></div>
+<div class="steps"><div><h2>1. Test</h2><p>A test runs at least 48 hours with windows and outside doors kept closed.</p></div>
+<div><h2>2. Know your number</h2><p>EPA says fix the home at 4.0 pCi/L or higher, and consider it from 2.0 to 4.0.</p></div>
+<div><h2>3. Fix it</h2><p>High radon can be fixed. A mitigation contractor vents it outside. Then retest.</p></div></div>
+<div class="cta"><div><h3 id="offer"></h3><p id="url"></p></div><div id="qr"></div></div>
+<footer><div class="c" id="cities"></div><div class="f">Sources: U.S. EPA; CDC; <span id="source"></span>. pCi/L = picocuries per liter of air.</div></footer>
+</main></div>
+<i class="m" style="left:0;top:.375in;width:.2in;height:1px"></i><i class="m" style="right:0;top:.375in;width:.2in;height:1px"></i>
+<i class="m" style="left:0;bottom:.375in;width:.2in;height:1px"></i><i class="m" style="right:0;bottom:.375in;width:.2in;height:1px"></i>
+<i class="m" style="left:.375in;top:0;width:1px;height:.2in"></i><i class="m" style="right:.375in;top:0;width:1px;height:.2in"></i>
+<i class="m" style="left:.375in;bottom:0;width:1px;height:.2in"></i><i class="m" style="right:.375in;bottom:0;width:1px;height:.2in"></i>
+</div><script>
+function fill(m,qr,press){document.body.className=press?'press':'';const t=(i,v)=>document.getElementById(i).textContent=v;
+t('big',m.big);t('fact',m.fact);t('offer',m.offer);t('source',m.source);t('url',(m.phone?m.phone+'   ':'')+m.url);t('cities',m.cities.join('  •  '));
+document.getElementById('qr').innerHTML=qr;
+document.getElementById('dots').innerHTML=[[70,168,4],[92,160,3],[110,170,4],[140,164,4],[160,170,3],[183,162,4],[76,134,3],[100,126,4],[150,132,3],[178,124,3],[90,106,2.5],[162,104,2.5]].map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}"/>`).join('')}
+</script></body></html>
