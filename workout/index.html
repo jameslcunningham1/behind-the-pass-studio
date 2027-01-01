@@ -98,7 +98,8 @@ h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;letter-spacing:-.
 .drill ol{margin:8px 0 8px 0;padding-left:20px;columns:2;column-gap:20px}
 @media(max-width:520px){.drill ol{columns:1}.ex{grid-template-columns:96px minmax(0,1fr)}.ex.sub{grid-template-columns:76px minmax(0,1fr)}}
 .info{display:grid;gap:16px;padding-block:8px 28px;max-width:1240px;margin:0 auto}
-@media(min-width:760px){.info{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.info{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .info h2{font-size:24px;margin-bottom:8px}
 .info ul{padding-left:18px;margin:6px 0}
 .info li{margin-bottom:4px;font-size:15px}
@@ -183,6 +184,18 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
       <li><b>Upgrade when ready:</b> a doorway pull-up bar (switch it on below), then 35 lb and 53 lb kettlebells. Once you can do 20 clean goblet squats with 20 lb, your legs need heavier bells.</li>
     </ul>
   </div>
+  <div class="card">
+    <h2>Training at 45</h2>
+    <ul>
+      <li><b>You can still build muscle.</b> It just takes consistency and good recovery.</li>
+      <li><b>Warm up longer:</b> the 5-minute prep drill, plus 2 minutes of ankle, hip and shoulder circles.</li>
+      <li><b>Tendons adapt slower than muscle.</b> Move to a harder variation only after about 2 weeks at the top of the rep range.</li>
+      <li><b>Leave 1–3 reps in the tank.</b> Grinding to failure costs more recovery at 45.</li>
+      <li><b>Give a muscle about 48 hours</b> before training it hard again, and sleep 7–9 hours.</li>
+      <li><b>Sharp pain in a joint</b> (not muscle burn): switch to the easier variation that day.</li>
+      <li><b>Muscle, not fat:</b> eat near maintenance with high protein. Steady weight, smaller waist and rising reps means you're adding muscle.</li>
+    </ul>
+  </div>
   <div class="card set">
     <h2>Settings</h2>
     <label>Start date <input type="date" id="start"></label>
@@ -204,6 +217,7 @@ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
       <li>Week 12 finale and weighted rucking/strides: former SEAL Chadd Wright's <a href="https://mtntactical.com/shop/combat-standard-test-training-plan/">Combat Standards Test</a> (20 lb vest, 25 front squats at 135 lb, 100 burpee pull-ups, runs, 60-min cap; sources differ slightly on the run parts) and his <a href="https://podtail.com/en/podcast/trail-runner-nation/chadd-wright-readiness-through-training/">Trail Runner Nation interview</a>.</li>
       <li>Recovery-day mobility, spread-out practice sets and the 40% rule: David Goggins, via <a href="https://en.wikipedia.org/wiki/David_Goggins">Wikipedia</a>, <a href="https://www.shortform.com/blog/david-goggins-pull-up/">his pull-up record training</a> and <a href="https://www.wearethemighty.com/mighty-fit/navy-seal-40-percent-rule">the 40% rule</a>. Most published "Goggins routines" are secondhand blog accounts.</li>
       <li>Saturday kettlebell session (swings and windmills, then 5-rep sets of overhead squats, chin-ups and dips, never to failure) and sauna/cold: Joe Rogan's Onnit e-book <i>The Facts of Life</i> as reported by <a href="https://www.themanual.com/fitness/joe-rogans-new-kettlebell-workout/">The Manual</a> and <a href="https://tomsguide.com/wellness/fitness/you-just-need-20-minutes-1-kettlebell-and-joe-rogans-5-move-workout-to-build-full-body-strength-and-core-power">Tom's Guide</a>. Cold water after lifting blunting muscle gains: <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Roberts+2015+post-exercise+cold+water+immersion+attenuates+anabolic+signalling">Roberts et al. 2015, J Physiol</a>.</li>
+      <li>Home bodyweight days: progressive push-up training builds strength and muscle like the bench press (<a href="https://pubmed.ncbi.nlm.nih.gov/29466268/">Kotarsky et al. 2018</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/29541130/">Kikuchi &amp; Nakazato 2018</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/24983847/">Calatayud et al. 2015</a>). Older men need more protein per meal, about 0.4 g/kg (<a href="https://pubmed.ncbi.nlm.nih.gov/25056502/">Moore et al. 2015</a>). Building muscle while losing fat: <a href="https://doi.org/10.1519/SSC.0000000000000584">Barakat et al. 2020 review</a>.</li>
       <li>Swings and get-ups: StrongFirst <a href="https://strongfirst.com/programs/simple-sinister/">Simple &amp; Sinister</a> (coaching-based, not a clinical trial).</li>
       <li>Demo buttons open YouTube searches for each exercise; diagrams are simplified, so check form against the videos.</li>
     </ul>
@@ -278,6 +292,16 @@ const FIG={
  fallout:[P({h:[56,24],n:[56,34],p:[54,60],k1:[50,84],f1:[30,84],e1:[68,38],w1:[80,38]}),P({h:[92,44],n:[84,48],p:[64,68],k1:[50,84],f1:[30,84],e1:[98,42],w1:[110,38]}),[{t:'trx',from:[30,-14],at:'w1'}]],
  ohsq:[P({e1:[60,8],w1:[60,-4]}),P({...squatB,e1:[54,30],w1:[52,16]}),[{t:'kb',at:'w1',dy:-4}]],
  situp:[P({h:[18,78],n:[28,80],p:[58,80],k1:[72,64],f1:[84,84],e1:[36,70],w1:[34,78]}),P({h:[58,42],n:[52,50],p:[58,80],k1:[72,64],f1:[84,84],e1:[60,58],w1:[54,52]}),[]],
+ bridge0:[P({h:[18,78],n:[28,80],p:[56,80],k1:[72,64],f1:[80,84],e1:[38,84],w1:[48,84]}),P({h:[18,78],n:[28,78],p:[56,62],k1:[74,60],f1:[80,84],e1:[38,84],w1:[48,84]}),[{t:'chair',x:4,y:70,w:22}]],
+ calf:[P({}),P({h:[60,7],n:[60,17],p:[60,43],k1:[62,61],f1:[62,81],k2:[58,61],f2:[58,81],e1:[62,30],w1:[63,42],e2:[58,30],w2:[57,42]}),[]],
+ deadbug:[P({h:[18,78],n:[28,80],p:[58,80],k1:[66,62],f1:[82,62],k2:[66,62],f2:[82,62],e1:[30,64],w1:[30,50],e2:[30,64],w2:[30,50]}),P({h:[18,78],n:[28,80],p:[58,80],k1:[76,76],f1:[96,76],k2:[66,62],f2:[82,62],e1:[20,74],w1:[8,72],e2:[30,64],w2:[30,50]}),[]],
+ superman:[P({h:[96,78],n:[86,80],p:[54,80],k1:[36,81],f1:[18,82],e1:[98,80],w1:[108,80]}),P({h:[96,71],n:[86,75],p:[54,80],k1:[36,78],f1:[18,75],e1:[100,68],w1:[110,62]}),[]],
+ revcrunch:[P({h:[18,78],n:[28,80],p:[58,80],k1:[68,64],f1:[84,70],e1:[36,84],w1:[46,84]}),P({h:[18,78],n:[28,80],p:[56,72],k1:[50,56],f1:[66,50],e1:[36,84],w1:[46,84]}),[]],
+ tablerow:[P({h:[98,74],n:[88,76],p:[54,78],k1:[38,80],f1:[20,82],e1:[88,64],w1:[88,51]}),P({h:[98,59],n:[88,61],p:[54,70],k1:[38,76],f1:[20,82],e1:[78,55],w1:[88,51]}),[{t:'chair',x:72,y:47,w:44}]],
+ nordic:[P({h:[53,26],n:[52,36],p:[50,60],k1:[46,84],f1:[24,84],e1:[58,46],w1:[62,40]}),P({h:[94,50],n:[86,54],p:[64,68],k1:[46,84],f1:[24,84],e1:[94,66],w1:[98,78]}),[{t:'chair',x:6,y:74,w:24}]],
+ pistol:[P({e1:[72,34],w1:[84,34]}),P({h:[66,44],n:[64,52],p:[48,70],k1:[70,66],f1:[62,84],k2:[74,72],f2:[92,70],e1:[80,48],w1:[92,44]}),[{t:'chair',x:28,y:70,w:22}]],
+ stepup:[P({h:[58,10],n:[57,20],p:[56,46],k1:[70,48],f1:[76,61],k2:[56,66],f2:[54,84]}),P({h:[74,-6],n:[74,4],p:[74,30],k1:[76,46],f1:[76,61],k2:[68,44],f2:[62,56],e1:[76,18],w1:[78,30]}),[{t:'chair',x:64,y:62,w:26}]],
+ shadow:[P({k1:[68,66],f1:[72,84],k2:[52,66],f2:[46,84],e1:[68,30],w1:[70,22],e2:[64,32],w2:[66,24]}),P({k1:[68,66],f1:[72,84],k2:[52,66],f2:[46,84],e1:[78,23],w1:[94,21],e2:[64,32],w2:[66,24]}),[]],
  prep:[P({}),P({e1:[62,8],w1:[62,-4]}),[]],
  bridge:[P({h:[18,78],n:[28,80],p:[56,80],k1:[72,64],f1:[80,84],e1:[38,84],w1:[48,84]}),P({h:[18,78],n:[28,78],p:[56,62],k1:[74,60],f1:[80,84],e1:[38,84],w1:[48,84]}),[{t:'ball',at:'p',dy:-9,r:8}]],
  burpee:[P(pushA),P({h:[60,0],n:[60,10],p:[60,36],k1:[62,54],f1:[62,72],k2:[58,54],f2:[58,72],e1:[64,-2],w1:[66,-12]}),[]],
@@ -322,6 +346,34 @@ const EX={
  rchin:{n:'Chin-ups',k:'five',fig:'pullup',q:'chin up proper form',cue:'Palms facing you, full hang to chin over the bar. Clean reps only.'},
  rrow:{n:'TRX row, slow',k:'five',fig:'trxrow',q:'TRX row form',cue:'No bar yet: 3 s down each rep, feet far enough forward that 5 reps is hard.'},
  rdip:{n:'Chair dips',k:'five',fig:'dip',q:'chair dips proper form',cue:'Feet up on a second chair if 5 reps is easy.'},
+ hpush:{n:'Push-ups',v:['Standard, 3 s lower','Feet on a chair, 3 s lower','Hands on two chairs (deficit), 3 s lower'],k:'amrap',fig:'pushup',q:'push up slow tempo form',cue:'3 seconds down, 1-second pause at the bottom, then press up. The slow lowering is what makes bodyweight build muscle.'},
+ hbss:{n:'Bulgarian split squat',v:['Bodyweight','Backpack with books','Backpack, 3 s lower + 1 s pause'],side:1,k:'main',fig:'bss',q:'bodyweight bulgarian split squat form',cue:'Back foot on the couch or a chair. Drop the back knee straight down and keep the front heel planted.'},
+ hpike:{n:'Pike push-ups',v:['Feet on the floor','Feet on a chair','Feet on a chair, 3 s lower'],k:'amrap',fig:'pike',q:'elevated pike push up form',cue:'Hips high, lower the top of your head toward the floor between your hands. Builds shoulders without weights.'},
+ hslht:{n:'Single-leg hip thrust',v:['Shoulders on the floor','Shoulders on the couch','Shoulders on the couch, 2 s squeeze'],side:1,k:'main',fig:'bridge0',q:'single leg hip thrust couch form',cue:'Upper back on the couch edge, one foot planted. Drive through the heel until your hips are level, squeeze the glute.'},
+ hcalf:{n:'Single-leg calf raise',v:['On the floor','On a stair edge','Stair edge, 2 s pause at top'],side:1,k:'acc',fig:'calf',q:'single leg calf raise stair form',cue:'Hold a wall for balance. Full stretch at the bottom, all the way up onto the big toe.'},
+ hdeadbug:{n:'Dead bug',k:'core',fig:'deadbug',q:'dead bug exercise form',cue:'Low back pressed into the floor. Slowly reach the opposite arm and leg out, breathe out, switch sides.'},
+ tablerow:{n:'Table rows',v:['Knees bent','Legs straight','Legs straight, 2 s squeeze'],k:'main',fig:'tablerow',q:'inverted row under table at home',cue:'Lie under a sturdy table (test it first), grip the edge, body straight, pull your chest up to the table. Your main back builder at home.'},
+ hnordic:{n:'Nordic curl (lowering only)',v:['Lower halfway, catch with your hands','Lower as far as you can control','Full lowering, push back up with your hands'],k:'ecc',fig:'nordic',q:'nordic hamstring curl beginner couch',cue:'Kneel on a pillow with your heels hooked under the couch. Lower forward as slowly as you can and catch yourself with your hands. Start easy: hamstrings get very sore the first week.'},
+ towelrow:{n:'Door towel row',side:1,k:'acc',fig:'trxrow',q:'towel door row exercise',cue:'Loop a towel around both handles of a closed door, on the side that pulls the door shut. Lean back, row with one arm, lower slowly.'},
+ hsuper:{n:'Prone Y raise',k:'acc',fig:'superman',q:'prone Y raise floor',cue:'Face down, arms in a Y with thumbs up. Lift chest and arms, hold 2 s, lower. Upper back and rear shoulders.'},
+ hrevcr:{n:'Reverse crunch',k:'core',fig:'revcrunch',q:'reverse crunch proper form',cue:'Curl your hips off the floor toward your ribs, then lower slowly. No swinging.'},
+ hhollow:{n:'Hollow hold',k:'hold',fig:'hollow',q:'hollow body hold form',cue:'Low back glued to the floor, arms overhead, legs low. Bend your knees to make it easier.'},
+ hpistol:{n:'Assisted single-leg squat',v:['Sit to a chair, hold a door frame','Lower chair, lighter grip','Full depth, fingertips only'],side:1,k:'main',fig:'pistol',q:'assisted pistol squat door frame',cue:'Hold a door frame, sit back on one leg down to a chair, then stand. Knee tracks over your toes. The hardest leg builder without weights.'},
+ harcher:{n:'Archer push-ups',v:['Wide push-ups','Archer push-ups, hands on a chair','Archer push-ups on the floor'],k:'amrap',fig:'pushup',q:'archer push up progression',cue:'Shift your weight to one arm as you lower while the other arm stays straighter. Alternate sides each rep.'},
+ hstep:{n:'Step-ups',v:['Stair or low chair','Chair, 3 s lower','Chair, backpack on'],side:1,k:'main',fig:'stepup',q:'step ups chair form',cue:'Whole foot on the chair, drive up through that heel without pushing off the back foot. Lower slowly.'},
+ hsideplank:{n:'Side plank',side:1,k:'hold',fig:'plank',q:'side plank proper form',cue:'Elbow under shoulder, hips high, straight line from head to feet.'},
+ hshadow:{n:'Shadow boxing',k:'rounds',fig:'shadow',q:'shadow boxing for beginners',cue:'Fast, snappy punches for 30 s, then 30 s easy bouncing. Power and conditioning with no pounding on the knees.'},
+ hemom:{n:'Indoor conditioning EMOM',k:'emom',fig:'stepup',q:'low impact cardio at home',cue:'Start a new set every minute. Odd minutes: 30 s fast step-ups or stair climbs. Even minutes: 30 s shadow boxing. Easy on the joints.'},
+ hflow:{n:'Mobility flow',k:'flow',fig:'prep',q:'full body mobility routine 15 minutes',cue:'Couch stretch, hip circles, world\'s greatest stretch, cat-cow and upper-back rotations. Slow and easy.'},
+ hcst:{n:'Combat Standard (home version)',k:'cst',cue:'Same idea as the Week 12 finale, all indoors. Do the four parts in order, nonstop, for time, with a 60-minute cap. Wear a backpack with 10–20 lb if you have one.',items:[
+  {n:'12 min stair climbs or step-ups',r:['','','Steady pace you could talk at'],fig:'stepup',q:'step ups chair form'},
+  {n:'25 slow squats',r:['','','Backpack on, 3 s down'],fig:'goblet',q:'bodyweight squat form'},
+  {n:'50 burpee rows',r:['','','Burpee, then 2 table rows (or 1 pull-up)'],fig:'burpee',q:'burpee proper form beginner'},
+  {n:'12 min stair climbs or step-ups',r:['','','Finish strong'],fig:'stepup',q:'step ups chair form'}]},
+ hpyr:{n:'SEAL PT pyramid (home)',k:'pyramid',cue:'Level 1: 1 pull, 2 push-ups, 3 sit-ups. Level 2: 2, 4, 6. Climb to the top, then back down. After every 5th level do 1 min shadow boxing.',items:[
+  {n:'Table rows (pull-up bar: pull-ups)',r:['× 1 per level','× 1 per level','× 1 per level'],fig:'tablerow',q:'inverted row under table at home'},
+  {n:'Push-ups',r:['× 2 per level','× 2 per level','× 2 per level'],fig:'pushup',q:'push up proper form'},
+  {n:'Sit-ups',r:['× 3 per level','× 3 per level','× 3 per level'],fig:'situp',q:'sit up proper form'}]},
  cst:{n:'Combat Standard (scaled)',k:'cst',cue:'Based on former SEAL Chadd Wright\'s Combat Standards Test, scaled to your gear and fitness. Do the four parts in order, nonstop, for time. Wear a backpack with 10–20 lb if you have it. Hit 60 minutes and you\'re done, finished or not.',items:[
   {n:'1-mile run or walk',r:['','','Steady pace, don\'t sprint it'],fig:'walk',q:'chadd wright combat standards test'},
   {n:'25 bear-hug front squats',r:['','','40 lb slam ball (real test: 135 lb barbell, unbroken)'],fig:'bearhug',q:'sandbag bear hug squat form'},
@@ -343,9 +395,16 @@ const EX={
   {n:'Sprint in place / high knees',r:['20 s','30 s','30 s'],fig:'highknees',q:'high knees exercise form'},
   {n:'Plank',r:['30 s','45 s','60 s'],fig:'plank',q:'forearm plank proper form'}]}
 };
-const RX={main:[[3,'12–15'],[4,'15–20'],[4,'15–20']],acc:[[3,'12–15'],[3,'15–20'],[4,'15–20']],amrap:[[3,'max, stop 2 short'],[4,'max, stop 2 short'],[4,'max, stop 1 short']],power:[[4,'6'],[5,'6'],[6,'5']],swing:[[10,'10'],[8,'12'],[7,'15']],tgu:[[3,'1'],[4,'1'],[4,'1']],carry:[[3,'30 m'],[3,'40 m'],[4,'40 m']],core:[[3,'8–10'],[3,'10–12'],[3,'12–15']],pull:[[3,'3'],[4,'4'],[5,'5']],walk2:[[1,'20 min'],[1,'20 min, 10 lb pack'],[1,'20 min, 20 lb pack']],five:[[3,'5'],[4,'5'],[5,'5']],rw:[[2,''],[2,''],[2,'']],cst:[[1,''],[1,''],[1,'']],pyramid:[[9,'1 → 5 → 1'],[9,'1 → 5 → 1'],[13,'1 → 7 → 1']],emom:[[1,'12 min'],[1,'16 min'],[1,'16 min']],walk:[[1,'30 min'],[1,'35 min, 10 lb pack'],[1,'35 min, 20 lb pack']],circuit:[[3,''],[4,''],[4,'']],test:[[1,'max'],[1,'max'],[1,'max']]};
-const REST={walk2:0,five:60,rw:30,cst:0,pyramid:0,pull:120,main:90,acc:60,amrap:90,power:60,swing:0,tgu:60,carry:60,core:60,emom:0,walk:0,circuit:90,test:0};
+const RX={main:[[3,'12–15'],[4,'15–20'],[4,'15–20']],acc:[[3,'12–15'],[3,'15–20'],[4,'15–20']],amrap:[[3,'max, stop 2 short'],[4,'max, stop 2 short'],[4,'max, stop 1 short']],power:[[4,'6'],[5,'6'],[6,'5']],swing:[[10,'10'],[8,'12'],[7,'15']],tgu:[[3,'1'],[4,'1'],[4,'1']],carry:[[3,'30 m'],[3,'40 m'],[4,'40 m']],core:[[3,'8–10'],[3,'10–12'],[3,'12–15']],pull:[[3,'3'],[4,'4'],[5,'5']],ecc:[[3,'3–4'],[3,'4–6'],[4,'5–6']],hold:[[3,'20 s'],[3,'30 s'],[3,'40 s']],rounds:[[4,''],[5,''],[6,'']],flow:[[1,'15 min'],[1,'15 min'],[1,'15 min']],walk2:[[1,'20 min'],[1,'20 min, 10 lb pack'],[1,'20 min, 20 lb pack']],five:[[3,'5'],[4,'5'],[5,'5']],rw:[[2,''],[2,''],[2,'']],cst:[[1,''],[1,''],[1,'']],pyramid:[[9,'1 → 5 → 1'],[9,'1 → 5 → 1'],[13,'1 → 7 → 1']],emom:[[1,'12 min'],[1,'16 min'],[1,'16 min']],walk:[[1,'30 min'],[1,'35 min, 10 lb pack'],[1,'35 min, 20 lb pack']],circuit:[[3,''],[4,''],[4,'']],test:[[1,'max'],[1,'max'],[1,'max']]};
+const REST={ecc:90,hold:45,rounds:0,flow:0,walk2:0,five:60,rw:30,cst:0,pyramid:0,pull:120,main:90,acc:60,amrap:90,power:60,swing:0,tgu:60,carry:60,core:60,emom:0,walk:0,circuit:90,test:0};
 const DAYS={
+ HA:{t:'Home: push + legs',ex:[['hpush','hbss'],['hpike','hslht'],['dip','hcalf'],'hdeadbug']},
+ HB:{t:'Home: pull + hinge',ex:[['HROW','hnordic'],['towelrow','hsuper'],['hslht','hrevcr'],'hhollow']},
+ HC:{t:'Home: military circuit',ex:['hshadow','circ']},
+ HS:{t:'Home: SEAL PT pyramid',ex:['hshadow','hpyr']},
+ HD:{t:'Home: legs + upper volume',ex:[['hpistol','harcher'],['hstep','tablerow'],['hsideplank','hsuper']]},
+ HE:{t:'Home: indoor conditioning',ex:['hemom','hflow']},
+ HX:{t:'Home: Combat Standard finale',ex:['hcst']},
  A:{t:'Push + legs',ex:[['pushup','bss'],['trxpress','ohp'],['bearhug','bridge'],'ohslam']},
  B:{t:'Pull + hinge',ex:['swing',['ROW','slrdl'],['kbrow','hamcurl'],['ytr','curl'],'suitcase']},
  C:{t:'Military circuit + power',ex:['rotslam','circ']},
@@ -360,25 +419,26 @@ const DAYS={
 const SCHED=['A','B','R','C','D','E','R'];
 const BLK=['Foundation','Build','Strength'];
 const RIR=['Stop each set 2–3 reps short of failure. Learn the moves.','Stop each set 1–2 reps short of failure.','Last set of each exercise: 0–1 reps short of failure.'];
+const HMAP={A:'HA',B:'HB',C:'HC',S:'HS',D:'HD',E:'HE',J:'HE',X:'HX'};
 const typeOf=(w,d)=>(d===5&&(w===3||w===7||w===11))?'T':(d===5&&[1,5,9].includes(w))?'J':(d===3&&w===11)?'X':(d===3&&[4,6,8,10].includes(w))?'S':SCHED[d];
 const deload=w=>w===3||w===7;
-const exGroups=t=>(DAYS[t].ex||[]).map(g=>(Array.isArray(g)?g:[g]).flatMap(id=>id==='ROW'?[st.bar?'pullup':'trxrow']:id==='RCHIN'?[st.bar?'rchin':'rrow']:id==='TROW'?(st.bar?['tpull','trow']:['trow']):[id])).flatMap(g=>g.length>1&&EX[g[0]].k==='test'?g.map(x=>[x]):[g]);
+const exGroups=t=>(DAYS[t].ex||[]).map(g=>(Array.isArray(g)?g:[g]).flatMap(id=>id==='ROW'?[st.bar?'pullup':'trxrow']:id==='HROW'?[st.bar?'pullup':'tablerow']:id==='RCHIN'?[st.bar?'rchin':'rrow']:id==='TROW'?(st.bar?['tpull','trow']:['trow']):[id])).flatMap(g=>g.length>1&&EX[g[0]].k==='test'?g.map(x=>[x]):[g]);
 const exList=t=>exGroups(t).flat();
-const WORK={five:30,rw:60,main:50,acc:45,amrap:40,power:20,tgu:120,carry:60,core:40,pull:30,test:60};
+const WORK={ecc:40,hold:35,rounds:60,five:30,rw:60,main:50,acc:45,amrap:40,power:20,tgu:120,carry:60,core:40,pull:30,test:60};
 const wk=id=>{const E=EX[id];return(WORK[E.k]||45)*(E.side&&E.k!=='tgu'?2:1)};
 const grpRest=g=>g.every(id=>EX[id].cap)?45:g.some(id=>EX[id].k==='main'||EX[id].k==='pull'||EX[id].k==='amrap')?75:60;
-function est(w,d){const t=typeOf(w,d);if(t==='R')return 0;let s=t==='E'?180:480;
+function est(w,d,t=typeOf(w,d)){if(t==='R')return 0;let s=t==='E'?180:480;
  exGroups(t).forEach(g=>{if(g.length===1){const id=g[0],k=EX[id].k,R=rx(id,w);
-   if(k==='swing')s+=R.s*60;else if(k==='emom'||k==='walk'||k==='walk2')s+=parseInt(R.r)*60;else if(k==='circuit')s+=R.s*360;else if(k==='cst')s+=47*60;else if(k==='pyramid'){const N=(R.s+1)/2;s+=N*N*18+R.s*20+Math.floor(R.s/5)*60}else if(k==='test')s+=240;else s+=R.s*(wk(id)+REST[k])}
+   if(k==='swing')s+=R.s*60;else if(k==='emom'||k==='walk'||k==='walk2'||k==='flow')s+=parseInt(R.r)*60;else if(k==='circuit')s+=R.s*360;else if(k==='cst')s+=47*60;else if(k==='pyramid'){const N=(R.s+1)/2;s+=N*N*18+R.s*20+Math.floor(R.s/5)*60}else if(k==='test')s+=240;else s+=R.s*(wk(id)+REST[k])}
   else{const n=Math.max(...g.map(id=>rx(id,w).s));g.forEach(id=>s+=rx(id,w).s*wk(id));s+=n*(20*(g.length-1)+grpRest(g))}});
  return Math.round(s/60)}
 function rx(e,w){const b=Math.floor(w/4),k=EX[e].k;let[s,r]=RX[k][b];
- if(k!=='swing'&&k!=='cst'&&k!=='pyramid'&&k!=='emom'&&k!=='walk'&&k!=='walk2'&&k!=='test'){if(w===0)s=Math.max(2,s-1);if(deload(w))s=Math.max(1,Math.ceil(s/2))}
+ if(k!=='swing'&&k!=='cst'&&k!=='pyramid'&&k!=='emom'&&k!=='walk'&&k!=='walk2'&&k!=='flow'&&k!=='rounds'&&k!=='test'){if(w===0)s=Math.max(2,s-1);if(deload(w))s=Math.max(1,Math.ceil(s/2))}
  if(deload(w)&&k==='swing')s=5;
  if(EX[e].cap)s=Math.min(s,EX[e].cap);
  return{s,r,b}}
-const key=(w,d,i)=>w+'-'+d+'-'+i;
-function dayDone(w,d){const t=typeOf(w,d);if(t==='R')return false;const L=exList(t);if(!L.length)return false;return L.every((e,i)=>(st.done[key(w,d,i)]||0)>=rx(e,w).s)}
+const key=(w,d,i,hm)=>(hm?'h':'')+w+'-'+d+'-'+i;
+function dayDone(w,d){const t=typeOf(w,d);if(t==='R')return false;const chk=(tt,hm)=>{const L=exList(tt);return L.length>0&&L.every((e,i)=>(st.done[key(w,d,i,hm)]||0)>=rx(e,w).s)};return chk(t,false)||(!!HMAP[t]&&chk(HMAP[t],true))}
 
 /* ---------- figure renderer ---------- */
 const LIMBS=[['far',['p','k2','f2']],['far',['n','e2','w2']],['near',['n','p']],['near',['p','k1','f1']],['near',['n','e1','w1']]];
@@ -424,7 +484,9 @@ const tb=(m,v,txt,l,c='')=>`<button type="button" class="tbtn${c}" data-m="${m}"
 function tbtnFor(id,E,R,rest){const k=E.k,n=E.n;
  if(k==='swing')return tb('emom',R.s,`EMOM ${R.s} min`,n+': new set each minute');
  if(k==='emom'){const m=parseInt(R.r);return tb('emom',m,`EMOM ${m} min`,'Odd min: slams · even min: swings')}
- if(k==='walk'||k==='walk2'){const m=parseInt(R.r);return tb('cd',m*60,`${m} min`,n)}
+ if(k==='rounds')return tb('emom',R.s,`EMOM ${R.s} min`,'30 s hard, then easy until the minute ends');
+ if(k==='hold'){const x=parseInt(R.r);return tb('cd',x,R.r,n)}
+ if(k==='walk'||k==='walk2'||k==='flow'){const m=parseInt(R.r);return tb('cd',m*60,`${m} min`,n)}
  if(k==='cst'||k==='pyramid')return tb('sw',0,'Start clock',n+': stopwatch');
  if(k==='test')return id==='tpush'||id==='tsit'?tb('cd',120,'2:00 test',n):id==='tplank'||id==='trun'?tb('sw',0,'Stopwatch',n):tb('cd',180,'Rest 3 min','Rest before next test');
  if(k==='circuit')return tb('cd',90,'Rest 90 s','Rest between rounds');
@@ -452,36 +514,37 @@ function mealsHTML(w,d,t){const i=w*7+d,tr=TRAIN(t),br=BRK[i%4],lunch=DIN[(d+6)%
  const items=[['Breakfast',br]];if(tr)items.push(['Around training',WKS]);items.push(['Lunch',{...lunch,n:'Leftovers: '+lunch.n,d:'Your share of last night\'s dinner'}],['Dinner',{...din,d:''}]);items.push(tr?['Snack',BOOST]:['Snack',SNK]);
  const P=items.reduce((a,x)=>a+x[1].p,0),C=items.reduce((a,x)=>a+x[1].c,0);
  const wt=(st.wt||{})[w],pw=(st.wt||{})[w-1];let adv='Weigh in once a week, same morning, before breakfast.';
- if(wt&&pw){const ch=wt-pw;adv=ch<-1.8?`Down ${(-ch).toFixed(1)} lb this week: that's fast enough to cost muscle. Add the fuel booster on rest days too.`:ch>1?`Up ${ch.toFixed(1)} lb: trim the fuel booster to half.`:`${ch>0?'Up':'Down'} ${Math.abs(ch).toFixed(1)} lb: right on track. Keep it here.`}
- return `<p class="meta">${tr?'Training day: more carbs around your workout.':'Rest day: same protein, fewer carbs.'} Today's plan has about <b>${P} g protein</b> and <b>${C.toLocaleString()} kcal</b>. Aim for at least 140 g protein every day (140–180 g is ideal at 180 lb).</p>
+ if(wt&&pw){const ch=wt-pw;adv=ch<-1?`Down ${(-ch).toFixed(1)} lb this week. To build muscle you want your weight steady, so add the fuel booster on rest days too.`:ch>1?`Up ${ch.toFixed(1)} lb: trim the fuel booster to half.`:`${ch>0?'Up':'Down'} ${Math.abs(ch).toFixed(1)} lb: right on track. Keep it here.`}
+ return `<p class="meta">${tr?'Training day: more carbs around your workout.':'Rest day: same protein, fewer carbs.'} Today's plan has about <b>${P} g protein</b> and <b>${C.toLocaleString()} kcal</b>. Aim for 125–170 g protein a day at 172 lb, with 30–40 g at every meal: at 45, muscles need more protein per meal to respond.</p>
  ${items.map(x=>mealRow(x[0],x[1])).join('')}
  <details class="drill"><summary>For the cook: tonight's dinner (double batch)</summary><p><b>${din.n}.</b> ${din.cook}</p><p class="meta">Make enough for the family plus one extra plate: that plate is tomorrow's lunch.</p></details>
  <div class="drill"><b>Weekly weigh-in</b><div class="calc" style="margin-top:6px"><label for="wt">Week ${w+1}</label><input id="wt" data-wt="${w}" type="number" inputmode="decimal" placeholder="lb" value="${wt||''}"><span>lb</span></div><p class="meta" id="wtadv">${adv}</p></div>
- <div class="drill"><b>Eating on retatrutide</b><ul><li>You eat twice a day now. Make breakfast the third meal; if you can't face food, the shake counts as a meal.</li><li>Protein first at every meal, before the carbs and vegetables.</li><li>Small, plain meals. Greasy and fried food makes nausea worse.</li><li>About 3 L of water a day, more on sweaty days.</li><li>Calories here are a starting estimate for 180 lb. Let the weekly weigh-in decide, and tell your prescriber how much you're eating.</li></ul></div>
+ <div class="drill"><b>Eating on retatrutide</b><ul><li>You eat twice a day now. Make breakfast the third meal; if you can't face food, the shake counts as a meal.</li><li>Protein first at every meal, before the carbs and vegetables.</li><li>Small, plain meals. Greasy and fried food makes nausea worse.</li><li>About 3 L of water a day, more on sweaty days.</li><li>Calories are a starting estimate for 172 lb, 5'8", age 45: maintenance is roughly 2,400–2,500 on training days. To add muscle without fat, keep your weight steady (within 1–2 lb), watch your waist shrink and your reps go up. Tell your prescriber how much you're eating.</li></ul></div>
  <details class="drill"><summary>Weekly grocery list</summary>${GROC.map(g=>`<p><b>${g[0]}:</b> ${g[1]}</p>`).join('')}</details>`}
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const PREP=['Bend and reach','Rear lunge','High jumper','Rower','Squat bender','Windmill','Forward lunge','Prone row','Bent-leg body twist','Push-up'];
 const MOB=['Couch stretch (hip flexors), 60 s/side','Figure-4 or pigeon (glutes), 60 s/side','Standing hamstring stretch, 60 s','Wall calf stretch, 45 s/side','Doorway chest stretch, 45 s/side','Child\'s pose, 60 s'];
 const RECOV=['Overhead arm pull','Rear lunge','Extend and flex','Thigh stretch','Single-leg over'];
-function drawDay(){figs=[];const{w,d}=sel,t=typeOf(w,d),D=DAYS[t],b=Math.floor(w/4);
+function drawDay(){figs=[];const{w,d}=sel,t0=typeOf(w,d),home=st.tab==='home'&&!!HMAP[t0],t=home?HMAP[t0]:t0,D=DAYS[t0],b=Math.floor(w/4),cur=st.tab==='meals'?'meals':home?'home':'work';
  const date=parse(st.start);date.setDate(date.getDate()+w*7+d);
- let h=`<div class="dayhd"><div><p class="meta">Week ${w+1} · ${DN[d]} ${date.toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${BLK[b]}${deload(w)?' · <span class="pill">Deload week</span>':''}</p><p class="meta">${t==='R'?'':`About <b>${est(w,d)} min</b> including warm-up${t==='E'?' (do the walk any time)':''}`}</p><h2>${t==='R'?'':t+' · '}${D.t}</h2></div></div>`;
- h+=`<div class="tabs" role="tablist"><button type="button" class="tab${st.tab!=='meals'?' on':''}" data-tab="work">Workout</button><button type="button" class="tab${st.tab==='meals'?' on':''}" data-tab="meals">Meals</button></div>`;
- if(st.tab==='meals'){h+=mealsHTML(w,d,t);$('day').innerHTML=h;return}
+ let h=`<div class="dayhd"><div><p class="meta">Week ${w+1} · ${DN[d]} ${date.toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${BLK[b]}${deload(w)?' · <span class="pill">Deload week</span>':''}</p><p class="meta">${t0==='R'?'':`About <b>${est(w,d,t)} min</b> including warm-up${t==='E'?' (do the walk any time)':''}`}</p><h2>${t0==='R'?'':t0+' · '}${home?DAYS[t].t:D.t}${home?' <span class="pill">Home version</span>':''}</h2></div></div>`;
+ h+=`<div class="tabs" role="tablist"><button type="button" class="tab${cur==='work'?' on':''}" data-tab="work">Workout</button>${HMAP[t0]?`<button type="button" class="tab${cur==='home'?' on':''}" data-tab="home">Home</button>`:''}<button type="button" class="tab${cur==='meals'?' on':''}" data-tab="meals">Meals</button></div>`;
+ if(cur==='meals'){h+=mealsHTML(w,d,t0);$('day').innerHTML=h;return}
  if(t==='R'){h+=`<p>Rest is part of the program. Take a 20–40 min easy walk, then do the Army recovery drill: hold each stretch 20–30 s per side.</p><div class="drill"><ol>${RECOV.map(x=>`<li>${x}</li>`).join('')}</ol><a class="vid s" href="${yt('army recovery drill')}">▶ Watch recovery drill</a></div>`;
   h+=`<div class="drill"><b>Goggins-style mobility (10 min)</b><p>David Goggins credits daily stretching with fixing his injuries. Breathe slowly into each hold.</p><ol>${MOB.map(x=>`<li>${x}</li>`).join('')}</ol><a class="vid s" href="${yt('david goggins stretching routine')}">▶ Watch stretching demos</a></div>`;
   h+=`<div class="drill"><b>Optional: Rogan-style sauna and cold</b><p>Rogan pairs a hot sauna with a cold plunge. If you have access: 15–20 min sauna, then a 1–3 min cold shower or plunge. Keep the cold on rest days or hours away from lifting, because cold water right after strength training has been shown to blunt muscle growth. On retatrutide, drink extra water with electrolytes and skip the sauna if you feel light-headed.</p></div>`;
   if(d===2)h+=`<div class="drill"><b>Optional: grease the groove</b><p>Goggins built his pull-ups with sets spread across the whole day. Do 5 sets of push-ups at half your last test number, hours apart. Never to failure. Pull-up bar? Add 5 sets of half your max pull-ups.</p></div>`;
   $('day').innerHTML=h;return}
  h+=`<p class="meta">${t==='T'?'Modeled on the Navy SEAL Physical Screening Test (PST). Warm up, rest 3 min between events, and compare against your last test, not the SEAL numbers. Goggins\' 40% rule: when your mind says you\'re done, you usually have more in the tank. That applies to effort, never to sharp pain or dizziness.':t==='E'?'Optional. Skip it if you\'re sore or short on sleep.':t==='J'?'Joe Rogan\'s kettlebell session from his Onnit e-book, adapted to your gear. His rule: pick a load you could do 7–8 times and do 5. Never to failure, every rep clean.':t==='X'?'Your graduation workout. Pace yourself: the goal is to finish moving, not to redline in the first mile. When it gets ugly, remember Goggins\' 40% rule: you have more left than your mind says.':RIR[b]}</p>`;
+ if(home)h+=`<div class="drill"><b>Stuck inside? Bodyweight only.</b> You need a chair, a sturdy table, a towel and a door. It works the same muscles as today's regular session, and slow lowering, pauses and harder variations do the job of the weights. Check off sets here on days you train at home.</div>`;
  h+=`<details class="drill"><summary>Warm-up: Army preparation drill (5 min)</summary><p>5 slow reps of each:</p><ol>${PREP.map(x=>`<li>${x}</li>`).join('')}</ol><a class="vid s" href="${yt('army preparation drill')}">▶ Watch preparation drill</a></details>`;
  let i=-1,gn=0;
  exGroups(t).forEach(g=>{const ss=g.length>1;if(ss){gn++;const n=Math.max(...g.map(id=>rx(id,w).s));h+=`<div class="ss"><b>Superset ${gn}</b>: do one set of ${g.map((_,p)=>String.fromCharCode(64+gn)+(p+1)).join(', then ')}, back to back, then rest ${grpRest(g)} s. Repeat ${n}×.</div>`}
- g.forEach((id,pos)=>{i++;const E=EX[id],R=rx(id,w),k=key(w,d,i),done=st.done[k]||0;
+ g.forEach((id,pos)=>{i++;const E=EX[id],R=rx(id,w),k=key(w,d,i,home),done=st.done[k]||0;
   const rest=ss?(pos===g.length-1?grpRest(g):0):REST[E.k];const tag=ss?`<span class="tag">${String.fromCharCode(64+gn)}${pos+1}</span> `:'';
   const vn=E.v?E.v[b]:'';const side=E.side?'/side':'';
-  let rxt;if(E.k==='circuit')rxt=`${R.s} rounds`;else if(E.k==='rw')rxt='2 easy rounds';else if(E.k==='five')rxt=`${R.s} × 5${side} · never to failure`;else if(E.k==='cst')rxt='For time · 60-minute cap';else if(E.k==='pyramid')rxt=`${R.r} · ${R.s} levels`;else if(E.k==='swing')rxt=`${R.s} sets × ${R.r} · start a set every minute`;else if(E.k==='emom'||E.k==='walk'||E.k==='walk2')rxt=R.r;else if(E.k==='test')rxt='1 set, max';else rxt=`${R.s} × ${R.r}${side}`;
+  let rxt;if(E.k==='circuit')rxt=`${R.s} rounds`;else if(E.k==='rw')rxt='2 easy rounds';else if(E.k==='rounds')rxt=`${R.s} rounds · 30 s hard, 30 s easy`;else if(E.k==='five')rxt=`${R.s} × 5${side} · never to failure`;else if(E.k==='cst')rxt='For time · 60-minute cap';else if(E.k==='pyramid')rxt=`${R.r} · ${R.s} levels`;else if(E.k==='swing')rxt=`${R.s} sets × ${R.r} · start a set every minute`;else if(E.k==='emom'||E.k==='walk'||E.k==='walk2'||E.k==='flow')rxt=R.r;else if(E.k==='test')rxt='1 set, max';else rxt=`${R.s} × ${R.r}${side}`;
   if(deload(w)&&E.k!=='circuit'&&E.k!=='pyramid'&&E.k!=='cst'&&E.k!=='test')rxt+=' · lighter effort';
   h+=`<article class="ex"><div>${E.fig?`<div class="figbox" data-fig="${E.fig}"></div>`:''}</div><div>
    <h3>${tag}${E.n}${vn?` <span class="v">${vn}</span>`:''}</h3>
