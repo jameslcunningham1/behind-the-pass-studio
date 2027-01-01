@@ -22,16 +22,16 @@ main{padding:.2in .7in 0;flex:1;display:flex;flex-direction:column}
 .hero{display:flex;justify-content:space-between;align-items:center;gap:.2in;margin-top:.13in}
 h1{font:700 56px/1.1 Oswald;text-transform:uppercase}h1 b{color:var(--c);display:block;font-weight:700}
 .sub{font-size:16px;color:var(--s);margin-top:.1in;max-width:3.95in}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:.17in;border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:.13in;border-top:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a}
 .stats div{padding:.13in .16in .14in}.stats div+div{border-left:1px solid #3a3a3a}
 .stats div:first-child{padding-left:0}
 .stats strong{display:block;font:600 35px/1.25 Oswald}.stats span{display:block;font-size:13.5px;line-height:1.45;color:var(--s)}
-.local{background:var(--p);border-left:3px solid var(--c);display:flex;align-items:center;gap:.28in;padding:.13in .28in;margin-top:.17in}
+.local{background:var(--p);border-left:3px solid var(--c);display:flex;align-items:center;gap:.28in;padding:.13in .28in;margin-top:.13in}
 .local strong{font:700 46px/1.2 Oswald;color:var(--c);white-space:nowrap}.local span{font-size:17px;line-height:1.4}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.25in;margin-top:.17in}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.25in;margin-top:.13in}
 h2{font:600 19px/1.3 Oswald;letter-spacing:.5px;text-transform:uppercase}.steps p{font-size:13.5px;line-height:1.45;color:var(--s);margin-top:2px}
 .cta{background:var(--c);color:var(--k);display:flex;align-items:center;justify-content:space-between;padding:.1in .16in .1in .24in;margin-top:auto}
-.cta h3{white-space:pre-line;font:600 27px/1.25 Oswald;text-transform:uppercase}.cta div:first-child{max-width:5.7in}.cta p{font-weight:600;font-size:15.5px;margin-top:3px}.cta .how{text-wrap:balance;color:var(--k);font-weight:400;font-size:14.5px;line-height:1.4;margin:3px 0 5px}
+.cta h3{white-space:pre-line;font:600 26px/1.15 Oswald;text-transform:uppercase}.cta div:first-child{max-width:5.7in}.cta p{font-weight:600;font-size:15.5px;margin-top:3px}.cta #add{font-size:17px}.cta #url{margin-top:2px}.cta .how{text-wrap:balance;color:var(--k);font-weight:400;font-size:14.5px;line-height:1.4;margin:2px 0 3px}
 #qr{background:#fff;padding:7px;width:1.02in;height:1.02in;flex:none}#qr svg{display:block;width:100%;height:100%}
 footer{text-align:center;padding:.1in 0 .28in;color:#a5a5a5}
 footer .c{font-size:13px;color:var(--s)}footer .f{font-size:10px;line-height:1.45;margin-top:5px}
@@ -56,7 +56,7 @@ footer .c{font-size:13px;color:var(--s)}footer .f{font-size:10px;line-height:1.4
 <div class="steps"><div><h2>1. Test</h2><p>A test runs at least 48 hours with windows and outside doors kept closed.</p></div>
 <div><h2>2. Know your number</h2><p>EPA says fix the home at 4.0 pCi/L or higher, and consider it from 2.0 to 4.0.</p></div>
 <div><h2>3. Fix it</h2><p>High radon can be fixed. A mitigation contractor vents it outside. Then retest.</p></div></div>
-<div class="cta"><div><h3 id="offer"></h3><p class="how">We set the test, control the conditions, and walk you through your results and next steps.</p><p id="url"></p></div><div id="qr"></div></div>
+<div class="cta"><div><h3 id="offer"></h3><p class="how">We set the test, control the conditions, and walk you through your results and next steps.</p><p id="add"></p><p id="url"></p></div><div id="qr"></div></div>
 <footer><div class="c" id="cities"></div><div class="f">Sources: U.S. EPA; CDC; <span id="source"></span>. pCi/L = picocuries per liter of air.</div></footer>
 </main></div>
 <i class="m" style="left:0;top:.375in;width:.2in;height:1px"></i><i class="m" style="right:0;top:.375in;width:.2in;height:1px"></i>
@@ -65,7 +65,7 @@ footer .c{font-size:13px;color:var(--s)}footer .f{font-size:10px;line-height:1.4
 <i class="m" style="left:.375in;bottom:0;width:1px;height:.2in"></i><i class="m" style="right:.375in;bottom:0;width:1px;height:.2in"></i>
 </div><script>
 function fill(m,qr,press){document.body.className=press?'press':'';const t=(i,v)=>document.getElementById(i).textContent=v;
-t('big',m.big);t('fact',m.fact);t('offer',m.offer);t('source',m.source);t('url',(m.phone?m.phone+'   ':'')+m.url);t('cities',m.cities.join('  •  '));
+t('big',m.big);t('fact',m.fact);t('offer',m.offer);t('add',m.add);t('source',m.source);t('url',(m.phone?m.phone+'   ':'')+m.url);t('cities',m.cities.join('  •  '));
 document.getElementById('qr').innerHTML=qr;
 document.getElementById('dots').innerHTML=[[70,168,4],[92,160,3],[110,170,4],[140,164,4],[160,170,3],[183,162,4],[76,134,3],[100,126,4],[150,132,3],[178,124,3],[90,106,2.5],[162,104,2.5]].map(d=>`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}"/>`).join('')}
 </script></body></html>
