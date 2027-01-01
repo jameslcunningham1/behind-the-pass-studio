@@ -18,7 +18,7 @@ January is National Radon Action Month. Each weekday this finds homes just liste
 
 The person who gave you this file wants this campaign set up for their market. Go one step at a time in plain language; they may not be technical. Do the work yourself and only stop where a step needs them.
 
-1. Ask for their name, title, market, cell, Silverhouse email and business mailing address. The mailing address goes in the signature because U.S. law (CAN-SPAM) requires one in marketing email, along with the "no thanks" line; keep both. Ask if their market can take radon bookings right now. If not, stop. Ask if their inspectors are trained in radon testing, hold any certification or license their state requires, and will walk each client through the results, because the email says so. If not, stop. If the market is Raleigh, ask if James has approved starting. If not, stop.
+1. Ask for their name, title, market, cell, Silverhouse email and business mailing address. The mailing address goes in the signature because U.S. law (CAN-SPAM) requires one in marketing email; keep it. Ask if their market can take radon bookings right now. If not, stop. Ask if their inspectors are trained in radon testing, hold any certification or license their state requires, and will walk each client through the results, because the email says so. If not, stop. If the market is Raleigh, ask if James has approved starting. If not, stop.
 2. Make a folder "Silverhouse Radon Month" in their Documents, next to "Silverhouse Under Contract" if they have that one. Write every file below into it exactly as shown, using the names on the FILE lines. Leave the marker lines out. Do not change anything in the "Silverhouse Under Contract" folder; this campaign only reads its do-not-email list.
 3. Check Python 3.10 or newer is installed (install it if not, with their OK), then run `python -m pip install homeharvest pandas`.
 4. Fill in config.json. Copy page, timezone, local_fact, cities and counties for their market from markets.json, and show them the cities so they can correct them. Then run `python radon.py setup`. It creates sender.json with a private token, plus email.txt and sender.gs. Never show or share the token.
@@ -83,8 +83,6 @@ January is National Radon Action Month, so buyers may ask about it. {{LOCAL_FACT
 Our inspectors handle radon testing start to finish: the right placement, the right conditions, and a clear explanation of what the number means for your buyer.
 
 Do you have a buyer or seller who needs a radon test this month?
-
-If you'd rather not hear from me, just reply "no thanks" and I won't email again.
 
 --
 Very respectfully,
@@ -402,7 +400,7 @@ You run the daily Radon Action Month email for Silverhouse, for the person in co
 1. Check the sender: `python radon.py status`. If it fails or can_send_as is false, stop and report. If "closed" has text (weekend, or the campaign is over), report it and stop. If any of today's rows are already sent, today's run is done: report and stop.
 2. Pull: `python radon.py pull`. It finds resale homes listed in the last 14 days. If it finds 0, report and stop.
 3. Check FIRE Hub (firehub.silverhouseinspections.com, signed in as the person in config.json). Look up the agents in work/candidates.csv under Outreach > Realtors. Save the lowercase emails of anyone marked Do not contact or opted out of email to work/firehub_optout.json as a JSON list ([] if none). If FIRE Hub is signed out or the check can't be done, send nothing, report and stop.
-4. Check Gmail for replies to earlier emails in this campaign. Add anyone who said "no thanks" or asked not to be emailed, and any address that bounced for good, to do-not-email.csv (one address per line), and mark the ones who asked as Do not contact in FIRE Hub.
+4. Check Gmail for replies to earlier emails in this campaign. Add anyone who said no thanks or asked not to be emailed, and any address that bounced for good, to do-not-email.csv (one address per line), and mark the ones who asked as Do not contact in FIRE Hub.
 5. Finalize: `python radon.py finalize`. If the list is empty, report and stop.
 6. Send: `python radon.py queue`, then `python radon.py go`. One email goes out a minute. Wait until `python radon.py status` shows "sending": false. SKIPPED means this Gmail already wrote to them in the last 14 days; leave it. If a row says FAILED, report it; do not retry it.
 7. Log each sent agent in FIRE Hub under this person's own login: status Contacted (leave an active agent's status alone), contact method Email, note "Contacted via email conversation (radon month, re: <address>, <M/D/YYYY>): asked if they have a buyer or seller who needs a radon test. We have reached out and are awaiting a response." Add the agent if they are missing. Search first so nobody is added or logged twice.
