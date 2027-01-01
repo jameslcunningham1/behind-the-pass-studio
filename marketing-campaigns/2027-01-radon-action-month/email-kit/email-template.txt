@@ -4,6 +4,8 @@ I'm {{NAME}}, {{TITLE}} with Silverhouse in {{MARKET}}. I saw your listing at [A
 
 January is National Radon Action Month, so buyers may ask about it. {{LOCAL_FACT}} A 48-hour test is the only way to know for a specific home, and if it comes back high, it can be fixed.
 
+Our inspectors handle radon testing start to finish: the right placement, the right conditions, and a clear explanation of what the number means for your buyer.
+
 Do you have a buyer or seller who needs a radon test this month?
 
 If you'd rather not hear from me, just reply "no thanks" and I won't email again.

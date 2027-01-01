@@ -11,7 +11,7 @@
 
 | Market | Local picture | Fit |
 |---|---|---|
-| Nashville | Core counties are EPA Zone 1 (highest). About 1 in 4 Tennessee homes using the state's free kit test above the action level. | Strongest |
+| Nashville | Core counties are EPA Zone 1 (highest). About 1 in 4 Tennessee homes tested through the state's program came back above the action level. | Strongest |
 | Springfield | Greene County is Zone 2. Missouri reports 1 in 3 homes tested were above the action level. | Good |
 | Raleigh | Elevated radon has been found in all 100 NC counties, but the Zone 1 counties are mostly in the mountains. | Good for awareness |
 | Memphis | Shelby County is listed as Zone 3 (lowest), with about 6% of reported tests high. | Modest |

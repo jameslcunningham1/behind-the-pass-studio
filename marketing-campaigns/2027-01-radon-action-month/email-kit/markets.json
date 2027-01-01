@@ -1,6 +1,6 @@
 {
  "Nashville": {"page": "nashville", "timezone": "America/Chicago",
-  "local_fact": "The state says about 1 in 4 Tennessee homes that use its free test kits come back above EPA's action level.",
+  "local_fact": "The state says about 1 in 4 Tennessee homes tested through its program came back above EPA's action level.",
   "cities": ["Nashville, TN", "Franklin, TN", "Brentwood, TN", "Hendersonville, TN", "Mount Juliet, TN", "Murfreesboro, TN"],
   "counties": ["Davidson, TN", "Williamson, TN", "Sumner, TN", "Wilson, TN", "Rutherford, TN"]},
  "Springfield": {"page": "springfield", "timezone": "America/Chicago",
