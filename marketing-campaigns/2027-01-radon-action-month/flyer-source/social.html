@@ -5,31 +5,30 @@
 @font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
 @font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1080px;height:100vh;background:#0d0d0d;color:#fff;font:400 32px/1.4 Inter;display:flex;flex-direction:column;overflow:hidden}
-header{height:176px;flex:none;overflow:hidden;text-align:center;border-bottom:4px solid #00d5d1}
-header img{width:620px;margin-top:-58px}
-main{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:36px 64px 32px}
-.tag{align-self:flex-start;border:2px solid #00d5d1;color:#00d5d1;font:600 25px/1 Raleway;letter-spacing:3.5px;padding:14px 22px}
-h1{font:700 88px/1.1 Oswald;text-transform:uppercase}h1 b{color:#00d5d1;display:block;font-weight:700}
-.st{display:flex;flex-direction:column;gap:16px}
-.st div{display:grid;grid-template-columns:270px 1fr;align-items:center;background:#161616;border-left:8px solid #00d5d1;padding:18px 30px}
-.st strong{font:700 72px/1.15 Oswald;color:#00d5d1}.st h2{font:600 32px/1.25 Oswald;letter-spacing:1px;text-transform:uppercase}
-.st p{text-wrap:balance;font-size:28px;line-height:1.35;color:#d8d8d8}
-.too{font-size:28px;line-height:1.4;color:#d8d8d8}.too b{color:#fff;font-weight:600}
-.cta{background:#00d5d1;color:#0d0d0d;padding:24px 34px}.cta h3{font:600 48px/1.2 Oswald;text-transform:uppercase}.cta p{font-size:29px;font-weight:600}
-.src{font-size:19px;color:#a5a5a5;text-align:center;line-height:1.35}
-.story header{height:330px;padding-top:150px}.story header{height:346px}.story main{padding:56px 64px 250px}.story h1{font-size:100px}.story .st div{padding:30px}
-</style></head><body>
-<header><img src="logo.svg" alt="Silverhouse Home Inspections"></header>
-<main>
-<div class="tag">JANUARY IS NATIONAL RADON ACTION MONTH</div>
-<h1>You can’t see radon. <b>You can test for it.</b></h1>
-<div class="st">
-<div><strong>1 in 4</strong><span><h2>Tennessee</h2><p>homes tested through the state’s program came back above EPA’s action level.</p></span></div>
-<div><strong>1 in 3</strong><span><h2>Missouri</h2><p>homes tested came back above EPA’s action level.</p></span></div>
-<div><strong>All 100</strong><span><h2>North Carolina</h2><p>counties have had homes with elevated radon.</p></span></div>
-</div>
-<p class="too"><b>Florida, Georgia and Oklahoma, this means you too.</b> EPA says test every home, no matter where you live.</p>
-<div class="cta"><h3>Don’t guess on radon.</h3><p>Ask us about testing in your area.<br>www.silverhouseinspections.com</p></div>
-<p class="src">Sources: U.S. EPA; Tennessee TDEC; Missouri DHSS; North Carolina DHHS.</p>
-</main></body></html>
+body{width:1080px;height:100vh;background:#0d0d0d;color:#fff;font:400 34px/1.35 Inter;position:relative;overflow:hidden}
+#bg{position:absolute;inset:0;background-size:cover}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,#0d0d0d 0,#0d0d0d 8%,rgba(13,13,13,.45) 14%,rgba(13,13,13,0) 22%,rgba(13,13,13,0) 42%,rgba(13,13,13,.78) 57%,#0d0d0d 65%)}
+.story #sh{background:linear-gradient(180deg,#0d0d0d 0,#0d0d0d 12%,rgba(13,13,13,.4) 18%,rgba(13,13,13,0) 25%,rgba(13,13,13,0) 42%,rgba(13,13,13,.78) 54%,#0d0d0d 61%)}
+.deep #sh{background:linear-gradient(180deg,#0d0d0d 0,#0d0d0d 8%,rgba(13,13,13,.45) 14%,rgba(13,13,13,0) 21%,rgba(13,13,13,0) 34%,rgba(13,13,13,.9) 51%,#0d0d0d 60%)}
+.story.deep #sh{background:linear-gradient(180deg,#0d0d0d 0,#0d0d0d 12%,rgba(13,13,13,.4) 18%,rgba(13,13,13,0) 25%,rgba(13,13,13,0) 36%,rgba(13,13,13,.85) 49%,#0d0d0d 53.5%)}
+#logo{position:absolute;top:-22px;left:50%;width:520px;transform:translateX(-50%)}
+.story #logo{top:100px}
+#kit{position:absolute;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
+main{position:absolute;left:64px;right:64px;bottom:132px}.story main{bottom:330px}
+.k{display:inline-block;background:#00d5d1;color:#0d0d0d;font:600 27px/1 Raleway;letter-spacing:3.5px;padding:13px 20px;margin-bottom:20px;text-transform:uppercase}
+h1{font:700 100px/1.08 Oswald;text-transform:uppercase;text-wrap:balance}h1 b{color:#00d5d1;font-weight:700}
+.big{font:700 250px/1 Oswald;color:#00d5d1;letter-spacing:-4px;margin-bottom:26px}
+.big+p{font:600 52px/1.25 Oswald;text-wrap:balance}
+.t{font-size:37px;line-height:1.4;color:#e6e6e6;margin-top:18px;text-wrap:balance}
+ol{list-style:none;margin-top:24px;display:grid;gap:14px}ol li{display:flex;gap:24px;align-items:center;font:600 42px/1.25 Oswald}
+ol i{flex:none;width:58px;height:58px;background:#00d5d1;color:#0d0d0d;font:700 36px/58px Oswald;text-align:center}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}.tri div{background:rgba(22,22,22,.9);border-top:6px solid #00d5d1;padding:16px 20px}
+.tri strong{display:block;font:700 62px/1.15 Oswald;color:#00d5d1}.tri span{display:block;font-size:25px;line-height:1.3}
+.sc{display:grid;gap:12px;margin-top:24px}.sc div{display:flex;align-items:center;justify-content:space-between;padding:18px 30px;font:600 46px/1.2 Oswald;background:#2b3333}
+.sc div:nth-child(2){background:#1d6f6d}.sc div:nth-child(3){background:#00d5d1;color:#0d0d0d}
+footer{position:absolute;left:0;right:0;bottom:0;height:100px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;border-top:4px solid #00d5d1;background:#0d0d0d}
+footer b{font-weight:600;font-size:30px}footer span{font-size:19px;color:#a9a9a9}.story footer{bottom:200px;border-bottom:4px solid #00d5d1}
+.rn{position:absolute;right:64px;top:250px;width:250px;border:6px solid #00d5d1;background:rgba(13,13,13,.72);padding:16px 22px 20px}.story .rn{top:420px}
+.rn small{font:600 34px/1 Oswald;display:block}.rn strong{font:700 130px/1.05 Oswald;color:#00d5d1;display:block}.rn span{font:600 36px/1 Oswald}
+</style></head><body><div id="bg"></div><div id="sh"></div><img id="logo" src="logo.svg" alt="Silverhouse Home Inspections"><div id="x"></div><main></main>
+<footer><b>www.silverhouseinspections.com</b><span id="src"></span></footer></body></html>
