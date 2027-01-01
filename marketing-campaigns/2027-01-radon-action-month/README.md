@@ -3,6 +3,8 @@
 | What | Where |
 |---|---|
 | Flyers, 8.5 x 11 | `flyers/`. PRESS has bleed and crop marks for a print shop. PROOF and PNG are for email and screens. |
+| Extra flyers for any market (home buyers, agents, myths, know your number) | `flyers/back-pocket/`, built by `flyer-source/extra.js` |
+| Social post for all markets, feed and story sizes | `social/`, built by `flyer-source/social.js` |
 | Email kit to send to a market | `Silverhouse-Radon-Month-Kit.md` |
 | Flyer wording by market | `flyer-source/markets.json` |
 | Email wording | `email-kit/email-template.txt` |
